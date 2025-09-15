@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Club History - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1><i class="fas fa-history"></i> Manage Club History</h1>
+                <div>
+                    <a href="{{ url_for('club_history.add_section') }}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add New Section
+                    </a>
+                    <a href="{{ url_for('club_history.preview') }}" class="btn btn-info">
+                        <i class="fas fa-eye"></i> Preview
+                    </a>
+                    <a href="{{ url_for('public.mvp_history') }}" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i> View Public Page
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if history_sections %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">History Sections</h3>
+                    <small class="text-muted">Drag and drop to reorder sections</small>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th width="50">Order</th>
+                                    <th>Section</th>
+                                    <th>Title</th>
+                                    <th>Content Preview</th>
+                                    <th>Last Updated</th>
+                                    <th width="150">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sortableTableBody">
+                                {% for section in history_sections %}
+                                <tr data-id="{{ section.id }}" data-order="{{ section.order_index }}">
+                                    <td>
+                                        <i class="fas fa-grip-vertical text-muted handle"></i>
+                                        <span class="ms-2">{{ section.order_index }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary">{{ section.section }}</span>
+                                    </td>
+                                    <td>
+                                        <strong>{{ section.title }}</strong>
+                                    </td>
+                                    <td>
+                                        {% if section.content %}
+                                            {{ section.content[:100] }}{% if section.content|length > 100 %}...{% endif %}
+                                        {% else %}
+                                            <span class="text-muted">No content</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">
+                                            {{ section.updated_at.strftime('%Y-%m-%d %H:%M') }}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="{{ url_for('club_history.edit_section', section_id=section.id) }}" 
+                                               class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                    onclick="deleteSection({{ section.id }}, '{{ section.title }}')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-history fa-3x text-muted mb-3"></i>
+                    <h3>No History Sections Found</h3>
+                    <p class="text-muted">Get started by adding your first club history section.</p>
+                    <a href="{{ url_for('club_history.add_section') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus"></i> Add First Section
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the history section "<span id="deleteSectionTitle"></span>"?</p>
+                <p class="text-muted">This action can be undone by restoring the section later.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize sortable table
+    const tbody = document.getElementById('sortableTableBody');
+    if (tbody) {
+        new Sortable(tbody, {
+            handle: '.handle',
+            animation: 150,
+            onEnd: function(evt) {
+                updateOrder();
+            }
+        });
+    }
+});
+
+function updateOrder() {
+    const rows = document.querySelectorAll('#sortableTableBody tr');
+    const sectionOrders = [];
+    
+    rows.forEach((row, index) => {
+        const sectionId = row.dataset.id;
+        sectionOrders.push({
+            id: parseInt(sectionId),
+            order_index: index
+        });
+    });
+    
+    // Update order numbers in the table
+    rows.forEach((row, index) => {
+        const orderCell = row.querySelector('td:first-child span');
+        if (orderCell) {
+            orderCell.textContent = index;
+        }
+    });
+    
+    // Send update to server
+    fetch('{{ url_for("club_history.reorder_sections") }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ section_orders: sectionOrders })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success message
+            const toast = document.createElement('div');
+            toast.className = 'toast align-items-center text-white bg-success border-0 position-fixed';
+            toast.style.top = '20px';
+            toast.style.right = '20px';
+            toast.style.zIndex = '9999';
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fas fa-check"></i> Section order updated successfully!
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            // Remove toast after it's hidden
+            toast.addEventListener('hidden.bs.toast', function() {
+                document.body.removeChild(toast);
+            });
+        }
+    })
+    .catch(error => {
+        console.error('Error updating order:', error);
+    });
+}
+
+function deleteSection(sectionId, sectionTitle) {
+    document.getElementById('deleteSectionTitle').textContent = sectionTitle;
+    document.getElementById('deleteForm').action = '{{ url_for("club_history.delete_section", section_id=0) }}'.replace('0', sectionId);
+    
+    const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    deleteModal.show();
+}
+</script>
+
+<style>
+.handle {
+    cursor: grab;
+}
+
+.handle:active {
+    cursor: grabbing;
+}
+
+.sortable-ghost {
+    opacity: 0.5;
+    background: #f8f9fa;
+}
+
+.sortable-chosen {
+    background: #e3f2fd;
+}
+</style>
+{% endblock %}

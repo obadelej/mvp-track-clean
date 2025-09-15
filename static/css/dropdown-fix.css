@@ -1,0 +1,79 @@
+/* Dropdown Fix CSS - Force override Bootstrap defaults */
+
+/* Dropdown menu container */
+.navbar .dropdown-menu {
+    border-radius: 10px !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15) !important;
+    border: none !important;
+    background: white !important;
+    min-width: 200px !important;
+    margin-top: 0.5rem !important;
+    padding: 0.5rem 0 !important;
+}
+
+/* Dropdown items - match main navbar styling */
+.navbar .dropdown-item {
+    padding: 0.75rem 1rem !important;
+    transition: all 0.3s ease !important;
+    color: var(--dark-color) !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    border: none !important;
+    background: transparent !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* Dropdown item hover - match main navbar hover */
+.navbar .dropdown-item:hover {
+    background-color: var(--light-color) !important;
+    color: var(--primary-color) !important;
+    transform: translateX(5px) !important;
+    text-decoration: none !important;
+}
+
+/* Dropdown item icons - match main navbar icons */
+.navbar .dropdown-item i {
+    font-size: 1.2rem !important;
+    margin-right: 0.5rem !important;
+    color: var(--primary-color) !important;
+    width: 20px !important;
+    text-align: center !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+}
+
+/* Force override any Bootstrap color defaults */
+.navbar .dropdown-item:not(:hover) {
+    color: var(--dark-color) !important;
+    background-color: transparent !important;
+}
+
+.navbar .dropdown-item:hover {
+    color: var(--primary-color) !important;
+    background-color: var(--light-color) !important;
+}
+
+/* Dropdown toggle arrow */
+.dropdown-toggle::after {
+    margin-left: 8px !important;
+    transition: transform 0.3s ease !important;
+}
+
+.dropdown-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg) !important;
+}
+
+/* Ensure dropdown items don't inherit unwanted styles */
+.navbar .dropdown-item:focus {
+    background-color: var(--light-color) !important;
+    color: var(--primary-color) !important;
+    box-shadow: none !important;
+}
+
+.navbar .dropdown-item:active {
+    background-color: var(--light-color) !important;
+    color: var(--primary-color) !important;
+}

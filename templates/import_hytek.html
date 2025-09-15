@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Import Hytek Results - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-file-import"></i> Import Hytek Meet Results
+            </h1>
+            <p class="lead text-muted">Import meet results from Hytek Meet Manager CSV export files</p>
+        </div>
+    </div>
+
+    <!-- Import Instructions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-info-circle"></i> Import Instructions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Supported File Format:</h6>
+                            <ul class="mb-3">
+                                <li>Semi-colon (;) delimited CSV files</li>
+                                <li>Files exported from Hytek Meet Manager</li>
+                                <li>File extensions: .csv or .txt</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                                                                    <h6>Data That Will Be Imported:</h6>
+                                        <ul class="mb-3">
+                                            <li><strong>Meet:</strong> Name, start date, end date</li>
+                                            <li><strong>Athletes:</strong> Names, gender, birth dates (<strong>MVP team code only</strong>)</li>
+                                            <li><strong>Teams:</strong> Team names and codes</li>
+                                            <li><strong>Events:</strong> Event codes (running & field events only)</li>
+                                            <li><strong>Performances:</strong> Times, distances, wind readings (<strong>MVP team code athletes only</strong>)</li>
+                                        </ul>
+                        </div>
+                    </div>
+                                                    <div class="alert alert-info">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <strong>Note:</strong> The system will automatically detect and skip duplicate records. 
+                                    Only new data will be added to the database. <strong>Only athletes from teams with "MVP" team code will be imported.</strong>
+                                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Form -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-upload"></i> Upload Hytek Results File</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data" id="importForm">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label for="file" class="form-label">Select Hytek Results File</label>
+                                    <input type="file" class="form-control" id="file" name="file" 
+                                           accept=".csv,.txt" required>
+                                    <div class="form-text">
+                                        Choose a CSV or TXT file exported from Hytek Meet Manager
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">&nbsp;</label>
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg" id="importBtn">
+                                            <i class="fas fa-upload"></i> Import Results
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Performances -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a href="{{ url_for('performances.index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Performances
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('importForm');
+    const importBtn = document.getElementById('importBtn');
+    const fileInput = document.getElementById('file');
+    
+    // Handle file selection
+    fileInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            // Update button text with filename
+            importBtn.innerHTML = `<i class="fas fa-upload"></i> Import ${file.name}`;
+        }
+    });
+    
+    // Handle form submission
+    form.addEventListener('submit', function(e) {
+        const file = fileInput.files[0];
+        if (!file) {
+            e.preventDefault();
+            alert('Please select a file to import.');
+            return;
+        }
+        
+        // Show loading state
+        importBtn.disabled = true;
+        importBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Importing...';
+        
+        // Allow form to submit
+        return true;
+    });
+});
+</script>
+{% endblock %}

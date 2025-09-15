@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block title %}MVP History - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Hero Section -->
+    <div class="hero-section rounded mb-4">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Our History</h1>
+            <p class="lead mb-0">Celebrating the legacy and achievements of 473 MVP Track and Field Club</p>
+        </div>
+    </div>
+
+    <!-- Timeline Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0"><i class="fas fa-history"></i> Club Timeline</h2>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        {% if overview %}
+                        <!-- Overview Section -->
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-primary">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>{{ overview.title }}</h4>
+                                {% if overview.content %}
+                                    <div class="text-muted">{{ overview.content|safe }}</div>
+                                {% else %}
+                                    <p class="text-muted">No content available for this section.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <!-- Default Overview Placeholder -->
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-primary">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Brief Overview</h4>
+                                <p class="text-muted">473 MVP track and Field club started in march of 2020. It is an offshoot of Speedzone Athletics Club which was based in Gouyave and produced World and Olympic 400m Champion Kirani James, World Junior bronze medalist Janelle Redhead and 2014 World Junior 400m gold medalist and 2016 Olympics 400m 4th place athlete Machel Cedenio of Trinidad and Tobago.
+                                    MVP got affiliated to the (GAA) Grenada Athletics Association in 2020. Since that time the club has steadily grown and now has over 60 registered athletes and has produced a number of carifta representatives and national champions in the past 5 years. 
+                                    
+                                    The club currently is managed by a group of 4 Directors and an Executive body that includes a Chair Person, Vice Chair, Secretary, Treasurer, Public Relations Officer, Human Resource Officer and Legal Adviser.</p>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if timeline_sections %}
+                            {% for section in timeline_sections %}
+                            <div class="timeline-item">
+                                                            <div class="timeline-marker bg-{{ (loop.index0 % 5) | random_color }}">
+                                <i class="fas fa-{{ (loop.index0 % 5) | random_icon }}"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>{{ section.title }}</h4>
+                                    {% if section.content %}
+                                        <div class="text-muted">{{ section.content|safe }}</div>
+                                    {% else %}
+                                        <p class="text-muted">No content available for this section.</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                        <!-- Default Timeline Placeholder -->
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-success">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>2020 - Foundation Year</h4>
+                                <p class="text-muted">473 MVP Track and Field Club was established with a vision to develop young athletes and promote excellence in track and field sports in Grenada.</p>
+                                <ul>
+                                    <li>Club officially registered</li>
+                                    <li>First training session held</li>
+                                    <li>Initial membership of 15 athletes</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-warning">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>2021 - First Achievements</h4>
+                                <p class="text-muted">The club began to make its mark in local competitions.</p>
+                                <ul>
+                                    <li>First regional competition participation</li>
+                                    <li>3 athletes qualified for national championships</li>
+                                    <li>Membership grew to 30 athletes</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-danger">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>2022 - Breakthrough Year</h4>
+                                <p class="text-muted">A year of significant growth and achievements that put 473 MVP on the map.</p>
+                                <ul>                                    
+                                    <li>Shantay Augustine represented Grenada at Carifta Games</li>                                    
+                                    <li>Club was dominant at national Relay Meet</li>
+                                    <li>Membership expanded to 40 athletes</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-info">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>2023 - Excellence & Recognition</h4>
+                                <p class="text-muted">The club achieved remarkable success and gained recognition as a leading track and field institution.</p>
+                                <ul>
+                                    <li>Multiple national records broken</li>
+                                    <li>8 athletes qualified for Carifta Games in the bahamas</li>
+                                    <li>Membership reached 60 athletes</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-dark">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>2024 - Continued Growth</h4>
+                                <p class="text-muted">Building on past successes and expanding our reach and impact.</p>
+                                <ul>
+                                    <li>International competition participation</li>
+                                    <li>Membership exceeded 65 athletes</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-secondary">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>2025 - Vision for the Future</h4>
+                                <p class="text-muted">Looking ahead with ambitious goals and continued commitment to excellence.</p>
+                                <ul>
+                                    <li>Olympic pathway development</li>
+                                    <li>International training partnerships</li>
+                                    <li>Community sports development programs</li>
+                                    <li>Target: 100+ active athletes</li>
+                                </ul>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements Section -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0"><i class="fas fa-trophy"></i> Major Achievements</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>National Records</h4>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>None as yet for thye club</span>
+                                    <span class="badge bg-primary rounded-pill">10.45s</span>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Championship Medals</h4>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>Whitsuntide Games 2023</span>
+                                    <span class="badge bg-warning rounded-pill">14 Medals (7 Golds, 4 silver, 3 bronze</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>National Championships 2024</span>
+                                    <span class="badge bg-warning rounded-pill">20 Medals (5 Gold, 8 Silver, 7 Broze)</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>National Championships 2025</span>
+                                    <span class="badge bg-warning rounded-pill">12 Medals (4 Gold, 4 Silver, 4 Broze)</span>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Values & Mission Section -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="mb-0"><i class="fas fa-bullseye"></i> Our Mission</h3>
+                </div>
+                <div class="card-body">
+                    <p>To develop world-class athletes through comprehensive training, mentorship, and character development, while promoting the values of discipline, teamwork, and excellence in track and field sports.</p>
+                    <p>We strive to create opportunities for young athletes to reach their full potential, both on and off the track, contributing to the growth of athletics in Grenada and the Caribbean region.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="mb-0"><i class="fas fa-heart"></i> Our Values</h3>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <strong><i class="fas fa-star text-warning"></i> Excellence:</strong>
+                            <span class="text-muted"> Striving for the highest standards in everything we do</span>
+                        </li>
+                        <li class="mb-3">
+                            <strong><i class="fas fa-users text-primary"></i> Teamwork:</strong>
+                            <span class="text-muted"> Supporting and encouraging each other to succeed</span>
+                        </li>
+                        <li class="mb-3">
+                            <strong><i class="fas fa-shield-alt text-success"></i> Integrity:</strong>
+                            <span class="text-muted"> Maintaining honesty and ethical behavior in all situations</span>
+                        </li>
+                        <li class="mb-3">
+                            <strong><i class="fas fa-graduation-cap text-info"></i> Education:</strong>
+                            <span class="text-muted"> Promoting academic excellence alongside athletic achievement</span>
+                        </li>
+                        <li class="mb-3">
+                            <strong><i class="fas fa-handshake text-danger"></i> Respect:</strong>
+                            <span class="text-muted"> Treating everyone with dignity and consideration</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h3 class="mb-3">Join Our Legacy</h3>
+                    <p class="mb-4">Be part of the 473 MVP Track and Field Club family and contribute to our continued success story.</p>
+                    <a href="{{ url_for('public.contact') }}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </a>
+                    <a href="{{ url_for('athletes.index') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-users"></i> Meet Our Athletes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .timeline {
+        position: relative;
+        padding: 20px 0;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #e9ecef;
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 40px;
+        padding-left: 80px;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: 20px;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 10px;
+        z-index: 1;
+    }
+
+    .timeline-content {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid var(--primary-color);
+    }
+
+    .timeline-content h4 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+
+    .timeline-content ul {
+        margin-bottom: 0;
+        padding-left: 20px;
+    }
+
+    .timeline-content li {
+        margin-bottom: 5px;
+    }
+
+    @media (max-width: 768px) {
+        .timeline::before {
+            left: 20px;
+        }
+        
+        .timeline-item {
+            padding-left: 60px;
+        }
+        
+        .timeline-marker {
+            left: 10px;
+            width: 18px;
+            height: 18px;
+            font-size: 8px;
+        }
+    }
+</style>
+{% endblock %}

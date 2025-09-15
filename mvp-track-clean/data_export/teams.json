@@ -1,0 +1,116 @@
+[
+  {
+    "id": 2,
+    "team_name": "Spreenters Athletic Club",
+    "team_code": "SAC",
+    "team_base": null
+  },
+  {
+    "id": 3,
+    "team_name": "Fusion Athletics",
+    "team_code": "FA",
+    "team_base": null
+  },
+  {
+    "id": 4,
+    "team_name": "St. David's Track Blazers",
+    "team_code": "SDTB",
+    "team_base": null
+  },
+  {
+    "id": 5,
+    "team_name": "Altitude Track Academy",
+    "team_code": "ATA",
+    "team_base": null
+  },
+  {
+    "id": 6,
+    "team_name": "Finishline sports club",
+    "team_code": "FLSP",
+    "team_base": null
+  },
+  {
+    "id": 7,
+    "team_name": "Ace",
+    "team_code": "ACE",
+    "team_base": null
+  },
+  {
+    "id": 9,
+    "team_name": "St. Joseph's Convent St. Georg",
+    "team_code": "SJCSG",
+    "team_base": null
+  },
+  {
+    "id": 10,
+    "team_name": "Unattached",
+    "team_code": "UNA",
+    "team_base": null
+  },
+  {
+    "id": 11,
+    "team_name": "Beacon Southern Pros",
+    "team_code": "BSP",
+    "team_base": null
+  },
+  {
+    "id": 12,
+    "team_name": "Grenada Boys' Secondary School",
+    "team_code": "GBSS",
+    "team_base": null
+  },
+  {
+    "id": 13,
+    "team_name": "Mac Donald College",
+    "team_code": "MDC",
+    "team_base": null
+  },
+  {
+    "id": 14,
+    "team_name": "Peak Performance Track Club",
+    "team_code": "PPTC",
+    "team_base": null
+  },
+  {
+    "id": 15,
+    "team_name": "Velocity Track Club",
+    "team_code": "VELO",
+    "team_base": null
+  },
+  {
+    "id": 16,
+    "team_name": "St. Mary's Catholic",
+    "team_code": "SMC",
+    "team_base": null
+  },
+  {
+    "id": 17,
+    "team_name": "Top Flight Athletics",
+    "team_code": "TFA",
+    "team_base": null
+  },
+  {
+    "id": 18,
+    "team_name": "Momentum Track and Field",
+    "team_code": "MTF",
+    "team_base": null
+  },
+  {
+    "id": 19,
+    "team_name": "St. Andrew's Anglican Secondar",
+    "team_code": "SAASS",
+    "team_base": null
+  },
+  {
+    "id": 1,
+    "team_name": "Classique Lighting South City",
+    "team_code": "SCRS",
+    "team_base": "Tanteen"
+  },
+  {
+    "id": 8,
+    "team_name": "Clc 473 Mvp",
+    "team_code": "MVP",
+    "team_base": "Tanteen at Roy St. John Playing Field"
+  }
+]

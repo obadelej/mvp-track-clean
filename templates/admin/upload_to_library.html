@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Photos to Library - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-upload"></i> Upload Photos to Library</h2>
+                <a href="{{ url_for('photo_library.photo_library') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Library
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-cloud-upload-alt"></i> Upload Photos</h5>
+                </div>
+                <div class="card-body">
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <div class="form-group mb-3">
+                            <label for="category">Photo Category</label>
+                            <select class="form-control" id="category" name="category" required>
+                                <option value="">Select a category...</option>
+                                <option value="athletes">Athletes</option>
+                                <option value="management">Management</option>
+                                <option value="logos">Logos</option>
+                                <option value="news">News</option>
+                                <option value="club_logos">Club Logos</option>
+                            </select>
+                            <small class="form-text text-muted">
+                                Choose the category where these photos will be stored
+                            </small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="photos">Select Photos</label>
+                            <input type="file" class="form-control-file" id="photos" name="photos" 
+                                   multiple accept="image/*" required>
+                            <small class="form-text text-muted">
+                                You can select multiple photos at once. Supported formats: PNG, JPG, JPEG, GIF
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload"></i> Upload Photos
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Upload Progress -->
+                    <div id="uploadProgress" class="mt-4" style="display: none;">
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <div id="uploadStatus" class="mt-2"></div>
+                    </div>
+
+                    <!-- Upload Results -->
+                    <div id="uploadResults" class="mt-4" style="display: none;">
+                        <h6>Upload Results:</h6>
+                        <div id="resultsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-info-circle"></i> Instructions</h5>
+                </div>
+                <div class="card-body">
+                    <h6>How to use the Photo Library:</h6>
+                    <ol>
+                        <li><strong>Upload Photos:</strong> Select a category and upload your photos using the form above</li>
+                        <li><strong>Organize:</strong> Photos will be stored in the appropriate folder structure</li>
+                        <li><strong>Assign Photos:</strong> Go to "Assign Photos" to link uploaded photos to athletes, management, news, or set as club logo</li>
+                        <li><strong>Manage:</strong> Use the Photo Library dashboard to view all uploaded photos and current assignments</li>
+                    </ol>
+
+                    <h6>Folder Structure:</h6>
+                    <ul>
+                        <li><strong>Athletes:</strong> <code>static/img/athletes/</code></li>
+                        <li><strong>Management:</strong> <code>static/img/management/</code></li>
+                        <li><strong>Logos:</strong> <code>static/img/logos/</code></li>
+                        <li><strong>News:</strong> <code>static/news_photos/</code></li>
+                        <li><strong>Club Logos:</strong> <code>static/club_logos/</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('uploadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData();
+    const category = document.getElementById('category').value;
+    const photos = document.getElementById('photos').files;
+    
+    if (!category) {
+        alert('Please select a category');
+        return;
+    }
+    
+    if (photos.length === 0) {
+        alert('Please select at least one photo');
+        return;
+    }
+    
+    formData.append('category', category);
+    for (let i = 0; i < photos.length; i++) {
+        formData.append('photos', photos[i]);
+    }
+    
+    // Show progress
+    document.getElementById('uploadProgress').style.display = 'block';
+    document.getElementById('uploadResults').style.display = 'none';
+    
+    // Upload files
+    fetch('{{ url_for("photo_library.upload_to_library") }}', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('uploadProgress').style.display = 'none';
+        
+        if (data.success) {
+            document.getElementById('uploadResults').style.display = 'block';
+            const resultsList = document.getElementById('resultsList');
+            resultsList.innerHTML = '';
+            
+            data.results.forEach(result => {
+                const div = document.createElement('div');
+                div.className = result.success ? 'alert alert-success' : 'alert alert-danger';
+                div.innerHTML = `<strong>${result.filename}:</strong> ${result.success ? result.message : result.error}`;
+                resultsList.appendChild(div);
+            });
+            
+            // Reset form
+            document.getElementById('uploadForm').reset();
+        } else {
+            alert('Upload failed: ' + data.error);
+        }
+    })
+    .catch(error => {
+        document.getElementById('uploadProgress').style.display = 'none';
+        alert('Upload failed: ' + error.message);
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown Test</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .navbar {
+            background: linear-gradient(135deg, #dc2626, #000000);
+            padding: 0.5rem 1rem;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            padding: 0.75rem 1rem !important;
+        }
+        
+        .nav-link:hover {
+            color: #fbbf24 !important;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* TEST STYLING - This should be very obvious */
+        .dropdown-item {
+            background-color: yellow !important;
+            border: 3px solid red !important;
+            font-size: 20px !important;
+            font-weight: bold !important;
+            color: black !important;
+        }
+        
+        .dropdown-item i {
+            background-color: blue !important;
+            color: white !important;
+            padding: 5px !important;
+            border-radius: 5px !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span>Test App</span>
+            </a>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="testDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-calendar-alt"></i> Test Dropdown
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="testDropdown">
+                            <li><a class="dropdown-item" href="#" style="background-color: yellow !important; border: 3px solid red !important; font-size: 20px !important; font-weight: bold !important; color: black !important;">
+                                <i class="fas fa-calendar-alt" style="background-color: blue !important; color: white !important; padding: 5px !important; border-radius: 5px !important;"></i> Test Item 1
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" style="background-color: yellow !important; border: 3px solid red !important; font-size: 20px !important; font-weight: bold !important; color: black !important;">
+                                <i class="fas fa-users" style="background-color: blue !important; color: white !important; padding: 5px !important; border-radius: 5px !important;"></i> Test Item 2
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" style="background-color: yellow !important; border: 3px solid red !important; font-size: 20px !important; font-weight: bold !important; color: black !important;">
+                                <i class="fas fa-flag" style="background-color: blue !important; color: white !important; padding: 5px !important; border-radius: 5px !important;"></i> Test Item 3
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1>Dropdown Test Page</h1>
+        <p>Click on "Test Dropdown" to see if the styling works.</p>
+        <p>You should see:</p>
+        <ul>
+            <li>Yellow background on dropdown items</li>
+            <li>Red border around dropdown items</li>
+            <li>Large font size (20px)</li>
+            <li>Bold text</li>
+            <li>Blue background on icons with white text</li>
+        </ul>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

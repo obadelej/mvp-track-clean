@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}Photo Management - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">
+                        <i class="fas fa-images"></i> Photo Management System
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Total Photos</h5>
+                                    <h3 class="text-primary">{{ total_photos }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-success text-white">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Existing Photos</h5>
+                                    <h3>{{ existing_photos }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-danger text-white">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Missing Photos</h5>
+                                    <h3>{{ missing_photos }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-images"></i> Photo Library</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Comprehensive photo management system with upload and selection capabilities.</p>
+                                    <a href="{{ url_for('photo_library.photo_library') }}" class="btn btn-primary">
+                                        <i class="fas fa-images"></i> Photo Library
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-upload"></i> Upload New Photo</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Upload a new photo and link it to an athlete, management member, or news article.</p>
+                                    <a href="{{ url_for('photo_management.upload_photo') }}" class="btn btn-secondary">
+                                        <i class="fas fa-upload"></i> Upload Photo
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-exclamation-triangle"></i> Fix Missing Photos</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Upload photos to fix missing photo links in the system.</p>
+                                    <a href="{{ url_for('photo_management.upload_missing_photos') }}" class="btn btn-warning">
+                                        <i class="fas fa-tools"></i> Fix Missing Photos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-download"></i> Backup Photos</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Create a backup of all photos to local files for safekeeping.</p>
+                                    <button id="backupBtn" class="btn btn-info">
+                                        <i class="fas fa-download"></i> Backup All Photos
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-upload"></i> Restore Photos</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Restore photos from backup files.</p>
+                                    <button id="restoreBtn" class="btn btn-success">
+                                        <i class="fas fa-upload"></i> Restore Photos
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-info-circle"></i> Photo Status</h5>
+                                </div>
+                                <div class="card-body">
+                                    <button id="refreshBtn" class="btn btn-info mb-3">
+                                        <i class="fas fa-sync"></i> Refresh Status
+                                    </button>
+                                    <div id="statusContent">
+                                        <!-- Status will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const backupBtn = document.getElementById('backupBtn');
+    const restoreBtn = document.getElementById('restoreBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const statusContent = document.getElementById('statusContent');
+
+    // Backup photos
+    backupBtn.addEventListener('click', function() {
+        backupBtn.disabled = true;
+        backupBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Backing up...';
+        
+        fetch('/admin/backup-photos', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Success: ' + data.message);
+            } else {
+                alert('Error: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error backing up photos');
+        })
+        .finally(() => {
+            backupBtn.disabled = false;
+            backupBtn.innerHTML = '<i class="fas fa-download"></i> Backup All Photos';
+        });
+    });
+
+    // Restore photos
+    restoreBtn.addEventListener('click', function() {
+        if (confirm('Are you sure you want to restore photos from backup? This will overwrite existing photos.')) {
+            restoreBtn.disabled = true;
+            restoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Restoring...';
+            
+            fetch('/admin/restore-photos', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Success: ' + data.message);
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error restoring photos');
+            })
+            .finally(() => {
+                restoreBtn.disabled = false;
+                restoreBtn.innerHTML = '<i class="fas fa-upload"></i> Restore Photos';
+            });
+        }
+    });
+
+    // Refresh status
+    refreshBtn.addEventListener('click', function() {
+        refreshBtn.disabled = true;
+        refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+        
+        fetch('/admin/photo-status')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                displayStatus(data.status);
+            } else {
+                statusContent.innerHTML = '<div class="alert alert-danger">Error: ' + data.error + '</div>';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            statusContent.innerHTML = '<div class="alert alert-danger">Error loading status</div>';
+        })
+        .finally(() => {
+            refreshBtn.disabled = false;
+            refreshBtn.innerHTML = '<i class="fas fa-sync"></i> Refresh Status';
+        });
+    });
+
+    // Load initial status
+    refreshBtn.click();
+
+    function displayStatus(status) {
+        let html = '<div class="row">';
+        
+        // Missing photos
+        if (status.missing_photos.length > 0) {
+            html += '<div class="col-md-6">';
+            html += '<h6 class="text-danger">Missing Photos:</h6>';
+            html += '<ul class="list-group">';
+            status.missing_photos.forEach(photo => {
+                html += `<li class="list-group-item">${photo.name} (${photo.type})</li>`;
+            });
+            html += '</ul></div>';
+        }
+        
+        // Existing photos
+        if (status.existing_photos.length > 0) {
+            html += '<div class="col-md-6">';
+            html += '<h6 class="text-success">Existing Photos:</h6>';
+            html += '<ul class="list-group">';
+            status.existing_photos.forEach(photo => {
+                html += `<li class="list-group-item">${photo.name} (${photo.type})</li>`;
+            });
+            html += '</ul></div>';
+        }
+        
+        html += '</div>';
+        statusContent.innerHTML = html;
+    }
+});
+</script>
+{% endblock %}

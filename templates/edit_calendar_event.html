@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Calendar Event - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-edit"></i> Edit Calendar Event
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="activity" class="form-label">
+                                <i class="fas fa-running"></i> Activity/Event Name *
+                            </label>
+                            <input type="text" class="form-control" id="activity" name="activity" 
+                                   value="{{ event.activity }}" 
+                                   placeholder="e.g., Regional Championship, Training Session, Team Meeting" 
+                                   required>
+                            <div class="form-text">Enter a descriptive name for the calendar event</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="start_date" class="form-label">
+                                        <i class="fas fa-calendar"></i> Start Date *
+                                    </label>
+                                    <input type="date" class="form-control" id="start_date" name="start_date" 
+                                           value="{{ event.start_date.strftime('%Y-%m-%d') if event.start_date else '' }}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="end_date" class="form-label">
+                                        <i class="fas fa-calendar-check"></i> End Date
+                                    </label>
+                                    <input type="date" class="form-control" id="end_date" name="end_date" 
+                                           value="{{ event.end_date.strftime('%Y-%m-%d') if event.end_date else '' }}">
+                                    <div class="form-text">Leave blank if it's a single-day event</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="venue" class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> Venue/Location
+                            </label>
+                            <input type="text" class="form-control" id="venue" name="venue" 
+                                   value="{{ event.venue or '' }}"
+                                   placeholder="e.g., National Stadium, Training Ground, Club Office">
+                            <div class="form-text">Enter the location where the event will take place</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('calendar.index') }}" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save"></i> Update Event
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Update end_date minimum when start_date changes
+document.addEventListener('DOMContentLoaded', function() {
+    const startDateInput = document.getElementById('start_date');
+    const endDateInput = document.getElementById('end_date');
+    
+    startDateInput.addEventListener('change', function() {
+        const startDate = this.value;
+        endDateInput.min = startDate;
+        
+        // If end_date is before start_date, clear it
+        if (endDateInput.value && endDateInput.value < startDate) {
+            endDateInput.value = '';
+        }
+    });
+    
+    // Set initial minimum for end_date
+    if (startDateInput.value) {
+        endDateInput.min = startDateInput.value;
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,5 @@
+[33m6b820a9[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Implement delete functionality for Calendar page - Add /calendar/delete/<event_id> route with proper authentication - Update JavaScript deleteCalendarEvent function to call the delete endpoint - Add error handling and user feedback - Ensure only admin users can delete calendar events
+[33me535deb[m[33m ([m[1;31mheroku/main[m[33m)[m Add database migration script for Management table
+[33mae24fcb[m Implement Management CRUD operations with dedicated Management table - Add Management model with full CRUD functionality - Create management templates (add, edit, detail, list) - Add image upload support for management photos - Implement role-based access control for admin/director/executive - Add sample data population script - Update navigation and user interface
+[33m1ffac89[m Add database update script and fix reportlab dependency
+[33mbf0fb83[m Update for Heroku deployment

@@ -1,0 +1,512 @@
+[
+  {
+    "id": 2,
+    "athlete_id": 13,
+    "event_id": 10
+  },
+  {
+    "id": 3,
+    "athlete_id": 13,
+    "event_id": 11
+  },
+  {
+    "id": 4,
+    "athlete_id": 11,
+    "event_id": 10
+  },
+  {
+    "id": 5,
+    "athlete_id": 11,
+    "event_id": 15
+  },
+  {
+    "id": 6,
+    "athlete_id": 1,
+    "event_id": 3
+  },
+  {
+    "id": 7,
+    "athlete_id": 1,
+    "event_id": 4
+  },
+  {
+    "id": 8,
+    "athlete_id": 1,
+    "event_id": 15
+  },
+  {
+    "id": 9,
+    "athlete_id": 32,
+    "event_id": 10
+  },
+  {
+    "id": 10,
+    "athlete_id": 16,
+    "event_id": 10
+  },
+  {
+    "id": 11,
+    "athlete_id": 16,
+    "event_id": 15
+  },
+  {
+    "id": 12,
+    "athlete_id": 9,
+    "event_id": 9
+  },
+  {
+    "id": 13,
+    "athlete_id": 9,
+    "event_id": 14
+  },
+  {
+    "id": 14,
+    "athlete_id": 4,
+    "event_id": 3
+  },
+  {
+    "id": 15,
+    "athlete_id": 4,
+    "event_id": 4
+  },
+  {
+    "id": 16,
+    "athlete_id": 7,
+    "event_id": 9
+  },
+  {
+    "id": 17,
+    "athlete_id": 7,
+    "event_id": 14
+  },
+  {
+    "id": 18,
+    "athlete_id": 8,
+    "event_id": 9
+  },
+  {
+    "id": 19,
+    "athlete_id": 8,
+    "event_id": 14
+  },
+  {
+    "id": 20,
+    "athlete_id": 5,
+    "event_id": 9
+  },
+  {
+    "id": 21,
+    "athlete_id": 5,
+    "event_id": 14
+  },
+  {
+    "id": 22,
+    "athlete_id": 6,
+    "event_id": 9
+  },
+  {
+    "id": 23,
+    "athlete_id": 6,
+    "event_id": 14
+  },
+  {
+    "id": 24,
+    "athlete_id": 2,
+    "event_id": 3
+  },
+  {
+    "id": 25,
+    "athlete_id": 2,
+    "event_id": 4
+  },
+  {
+    "id": 26,
+    "athlete_id": 3,
+    "event_id": 3
+  },
+  {
+    "id": 27,
+    "athlete_id": 3,
+    "event_id": 4
+  },
+  {
+    "id": 28,
+    "athlete_id": 18,
+    "event_id": 10
+  },
+  {
+    "id": 29,
+    "athlete_id": 18,
+    "event_id": 15
+  },
+  {
+    "id": 30,
+    "athlete_id": 29,
+    "event_id": 10
+  },
+  {
+    "id": 31,
+    "athlete_id": 10,
+    "event_id": 9
+  },
+  {
+    "id": 32,
+    "athlete_id": 10,
+    "event_id": 14
+  },
+  {
+    "id": 33,
+    "athlete_id": 17,
+    "event_id": 10
+  },
+  {
+    "id": 34,
+    "athlete_id": 17,
+    "event_id": 15
+  },
+  {
+    "id": 35,
+    "athlete_id": 28,
+    "event_id": 11
+  },
+  {
+    "id": 36,
+    "athlete_id": 21,
+    "event_id": 10
+  },
+  {
+    "id": 37,
+    "athlete_id": 21,
+    "event_id": 15
+  },
+  {
+    "id": 38,
+    "athlete_id": 26,
+    "event_id": 10
+  },
+  {
+    "id": 39,
+    "athlete_id": 33,
+    "event_id": 10
+  },
+  {
+    "id": 40,
+    "athlete_id": 33,
+    "event_id": 15
+  },
+  {
+    "id": 41,
+    "athlete_id": 39,
+    "event_id": 15
+  },
+  {
+    "id": 42,
+    "athlete_id": 25,
+    "event_id": 10
+  },
+  {
+    "id": 43,
+    "athlete_id": 25,
+    "event_id": 15
+  },
+  {
+    "id": 44,
+    "athlete_id": 38,
+    "event_id": 11
+  },
+  {
+    "id": 45,
+    "athlete_id": 37,
+    "event_id": 11
+  },
+  {
+    "id": 46,
+    "athlete_id": 12,
+    "event_id": 10
+  },
+  {
+    "id": 47,
+    "athlete_id": 12,
+    "event_id": 15
+  },
+  {
+    "id": 48,
+    "athlete_id": 22,
+    "event_id": 10
+  },
+  {
+    "id": 49,
+    "athlete_id": 34,
+    "event_id": 10
+  },
+  {
+    "id": 50,
+    "athlete_id": 34,
+    "event_id": 15
+  },
+  {
+    "id": 51,
+    "athlete_id": 23,
+    "event_id": 10
+  },
+  {
+    "id": 52,
+    "athlete_id": 27,
+    "event_id": 10
+  },
+  {
+    "id": 53,
+    "athlete_id": 14,
+    "event_id": 10
+  },
+  {
+    "id": 54,
+    "athlete_id": 14,
+    "event_id": 15
+  },
+  {
+    "id": 55,
+    "athlete_id": 30,
+    "event_id": 10
+  },
+  {
+    "id": 56,
+    "athlete_id": 30,
+    "event_id": 13
+  },
+  {
+    "id": 57,
+    "athlete_id": 20,
+    "event_id": 10
+  },
+  {
+    "id": 58,
+    "athlete_id": 13,
+    "event_id": 15
+  },
+  {
+    "id": 59,
+    "athlete_id": 24,
+    "event_id": 10
+  },
+  {
+    "id": 60,
+    "athlete_id": 24,
+    "event_id": 15
+  },
+  {
+    "id": 62,
+    "athlete_id": 15,
+    "event_id": 10
+  },
+  {
+    "id": 67,
+    "athlete_id": 13,
+    "event_id": 10
+  },
+  {
+    "id": 68,
+    "athlete_id": 13,
+    "event_id": 15
+  },
+  {
+    "id": 69,
+    "athlete_id": 13,
+    "event_id": 11
+  },
+  {
+    "id": 70,
+    "athlete_id": 26,
+    "event_id": 10
+  },
+  {
+    "id": 71,
+    "athlete_id": 26,
+    "event_id": 15
+  },
+  {
+    "id": 72,
+    "athlete_id": 19,
+    "event_id": 10
+  },
+  {
+    "id": 73,
+    "athlete_id": 19,
+    "event_id": 15
+  },
+  {
+    "id": 74,
+    "athlete_id": 12,
+    "event_id": 9
+  },
+  {
+    "id": 75,
+    "athlete_id": 12,
+    "event_id": 14
+  },
+  {
+    "id": 76,
+    "athlete_id": 32,
+    "event_id": 13
+  },
+  {
+    "id": 77,
+    "athlete_id": 41,
+    "event_id": 11
+  },
+  {
+    "id": 78,
+    "athlete_id": 42,
+    "event_id": 15
+  },
+  {
+    "id": 79,
+    "athlete_id": 36,
+    "event_id": 10
+  },
+  {
+    "id": 80,
+    "athlete_id": 36,
+    "event_id": 15
+  },
+  {
+    "id": 81,
+    "athlete_id": 20,
+    "event_id": 15
+  },
+  {
+    "id": 82,
+    "athlete_id": 28,
+    "event_id": 10
+  },
+  {
+    "id": 83,
+    "athlete_id": 11,
+    "event_id": 9
+  },
+  {
+    "id": 84,
+    "athlete_id": 11,
+    "event_id": 14
+  },
+  {
+    "id": 85,
+    "athlete_id": 27,
+    "event_id": 15
+  },
+  {
+    "id": 86,
+    "athlete_id": 15,
+    "event_id": 15
+  },
+  {
+    "id": 87,
+    "athlete_id": 23,
+    "event_id": 15
+  },
+  {
+    "id": 100,
+    "athlete_id": 5,
+    "event_id": 3
+  },
+  {
+    "id": 101,
+    "athlete_id": 5,
+    "event_id": 4
+  },
+  {
+    "id": 102,
+    "athlete_id": 39,
+    "event_id": 11
+  },
+  {
+    "id": 133,
+    "athlete_id": 172,
+    "event_id": 10
+  },
+  {
+    "id": 134,
+    "athlete_id": 172,
+    "event_id": 15
+  },
+  {
+    "id": 135,
+    "athlete_id": 32,
+    "event_id": 15
+  },
+  {
+    "id": 137,
+    "athlete_id": 30,
+    "event_id": 11
+  },
+  {
+    "id": 138,
+    "athlete_id": 67,
+    "event_id": 10
+  },
+  {
+    "id": 139,
+    "athlete_id": 51,
+    "event_id": 10
+  },
+  {
+    "id": 140,
+    "athlete_id": 2,
+    "event_id": 15
+  },
+  {
+    "id": 141,
+    "athlete_id": 37,
+    "event_id": 10
+  },
+  {
+    "id": 142,
+    "athlete_id": 61,
+    "event_id": 10
+  },
+  {
+    "id": 143,
+    "athlete_id": 61,
+    "event_id": 15
+  },
+  {
+    "id": 144,
+    "athlete_id": 63,
+    "event_id": 10
+  },
+  {
+    "id": 145,
+    "athlete_id": 63,
+    "event_id": 15
+  },
+  {
+    "id": 146,
+    "athlete_id": 41,
+    "event_id": 10
+  },
+  {
+    "id": 147,
+    "athlete_id": 41,
+    "event_id": 15
+  },
+  {
+    "id": 148,
+    "athlete_id": 29,
+    "event_id": 15
+  },
+  {
+    "id": 149,
+    "athlete_id": 53,
+    "event_id": 9
+  },
+  {
+    "id": 150,
+    "athlete_id": 57,
+    "event_id": 10
+  },
+  {
+    "id": 151,
+    "athlete_id": 57,
+    "event_id": 15
+  }
+]

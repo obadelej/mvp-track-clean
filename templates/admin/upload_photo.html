@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Photo - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">
+                        <i class="fas fa-upload"></i> Upload Photo
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="photo_type" class="form-label">Photo Type</label>
+                                    <select class="form-select" id="photo_type" name="photo_type" required>
+                                        <option value="">Select photo type...</option>
+                                        <option value="athlete">Athlete Photo</option>
+                                        <option value="management">Management Photo</option>
+                                        <option value="news">News Photo</option>
+                                        <option value="club_logo">Club Logo</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="photo" class="form-label">Photo File</label>
+                                    <input type="file" class="form-control" id="photo" name="photo" 
+                                           accept="image/*" required>
+                                    <div class="form-text">Supported formats: PNG, JPG, JPEG, GIF</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Athlete Selection -->
+                        <div id="athlete_selection" class="mb-3" style="display: none;">
+                            <label for="athlete_id" class="form-label">Select Athlete</label>
+                            <select class="form-select" id="athlete_id" name="athlete_id">
+                                <option value="">Select athlete...</option>
+                                {% for athlete in athletes %}
+                                <option value="{{ athlete.id }}">{{ athlete.first_name }} {{ athlete.last_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Management Selection -->
+                        <div id="management_selection" class="mb-3" style="display: none;">
+                            <label for="management_id" class="form-label">Select Management Member</label>
+                            <select class="form-select" id="management_id" name="management_id">
+                                <option value="">Select management member...</option>
+                                {% for member in management %}
+                                <option value="{{ member.id }}">{{ member.first_name }} {{ member.last_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- News Selection -->
+                        <div id="news_selection" class="mb-3" style="display: none;">
+                            <label for="news_id" class="form-label">Select News Article</label>
+                            <select class="form-select" id="news_id" name="news_id">
+                                <option value="">Select news article...</option>
+                                {% for news in news_items %}
+                                <option value="{{ news.id }}">{{ news.title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('photo_management.photo_management') }}" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-arrow-left"></i> Back to Photo Management
+                            </a>
+                            <button type="submit" class="btn btn-primary" id="uploadBtn">
+                                <i class="fas fa-upload"></i> Upload Photo
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="uploadResult" class="mt-4" style="display: none;">
+                        <!-- Upload results will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const photoTypeSelect = document.getElementById('photo_type');
+    const athleteSelection = document.getElementById('athlete_selection');
+    const managementSelection = document.getElementById('management_selection');
+    const newsSelection = document.getElementById('news_selection');
+    const uploadForm = document.getElementById('uploadForm');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const uploadResult = document.getElementById('uploadResult');
+
+    // Show/hide selection dropdowns based on photo type
+    photoTypeSelect.addEventListener('change', function() {
+        // Hide all selections
+        athleteSelection.style.display = 'none';
+        managementSelection.style.display = 'none';
+        newsSelection.style.display = 'none';
+
+        // Show relevant selection
+        if (this.value === 'athlete') {
+            athleteSelection.style.display = 'block';
+        } else if (this.value === 'management') {
+            managementSelection.style.display = 'block';
+        } else if (this.value === 'news') {
+            newsSelection.style.display = 'block';
+        }
+    });
+
+    // Handle form submission
+    uploadForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        
+        uploadBtn.disabled = true;
+        uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+        uploadResult.style.display = 'none';
+
+        fetch('/admin/upload-photo', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            uploadResult.style.display = 'block';
+            
+            if (data.success) {
+                uploadResult.innerHTML = `
+                    <div class="alert alert-success">
+                        <h5><i class="fas fa-check-circle"></i> Success!</h5>
+                        <p>${data.message}</p>
+                        <p><strong>Photo Path:</strong> ${data.photo_path}</p>
+                    </div>
+                `;
+                // Reset form
+                uploadForm.reset();
+                athleteSelection.style.display = 'none';
+                managementSelection.style.display = 'none';
+                newsSelection.style.display = 'none';
+            } else {
+                uploadResult.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h5><i class="fas fa-exclamation-circle"></i> Error!</h5>
+                        <p>${data.error}</p>
+                    </div>
+                `;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            uploadResult.style.display = 'block';
+            uploadResult.innerHTML = `
+                <div class="alert alert-danger">
+                    <h5><i class="fas fa-exclamation-circle"></i> Error!</h5>
+                    <p>An error occurred while uploading the photo.</p>
+                </div>
+            `;
+        })
+        .finally(() => {
+            uploadBtn.disabled = false;
+            uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Photo';
+        });
+    });
+});
+</script>
+{% endblock %}

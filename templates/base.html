@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="description" content="473 MVP Track and Field Club - Empowering athletes to reach their full potential">
+    <title>{% block title %}473 MVP Track and Field Club{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+
+    <style>
+        :root {
+            --primary-color: #dc2626;
+            --secondary-color: #000000;
+            --accent-color: #fbbf24;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --dark-color: #111827;
+            --light-color: #fef2f2;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        /* Mobile-first responsive design */
+        .container {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        /* Navigation improvements */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            padding: 0.5rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 35px;
+            margin-right: 8px;
+        }
+
+        .navbar-brand span {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+            
+            .navbar-brand img {
+                height: 40px;
+                margin-right: 10px;
+            }
+            
+            .navbar-brand span {
+                display: inline;
+            }
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1rem !important;
+            border-radius: 8px;
+            margin: 0.25rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-collapse {
+            margin-top: 1rem;
+        }
+
+        @media (min-width: 992px) {
+            .navbar-collapse {
+                margin-top: 0;
+            }
+        }
+
+        /* Button improvements */
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #b91c1c);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #b91c1c, var(--primary-color));
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            border: none;
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--accent-color), #f59e0b);
+            border: none;
+            color: var(--secondary-color);
+        }
+
+        /* Card improvements */
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), #b91c1c);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            font-weight: 600;
+            padding: 1rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Table improvements */
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, var(--primary-color), #b91c1c);
+            color: white;
+            border: none;
+            font-weight: 600;
+            padding: 1rem 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .table tbody td {
+            padding: 0.75rem;
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .table thead th,
+            .table tbody td {
+                padding: 0.5rem 0.25rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Form improvements */
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+            padding: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.25);
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        /* Alert improvements */
+        .alert {
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 1rem;
+        }
+
+        /* Hero section improvements */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), #b91c1c);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero-section {
+                padding: 5rem 0;
+                margin-bottom: 3rem;
+            }
+            
+            .hero-section h1 {
+                font-size: 3rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.2rem;
+                margin-bottom: 2rem;
+            }
+        }
+
+        /* Footer improvements */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer .text-md-end {
+                text-align: left !important;
+                margin-top: 1rem;
+            }
+        }
+
+        /* Athlete card improvements */
+        .athlete-card {
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .athlete-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .athlete-photo {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            margin: 0 auto 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .athlete-photo {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* Stats card improvements */
+        .stats-card {
+            background: linear-gradient(135deg, var(--primary-color), #b91c1c);
+            color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (min-width: 768px) {
+            .stats-number {
+                font-size: 2.5rem;
+            }
+            
+            .stats-label {
+                font-size: 1rem;
+            }
+        }
+
+        /* Utility classes */
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .text-accent {
+            color: var(--accent-color) !important;
+        }
+
+        .bg-primary {
+            background-color: var(--primary-color) !important;
+        }
+
+        .bg-accent {
+            background-color: var(--accent-color) !important;
+        }
+
+        .border-primary {
+            border-color: var(--primary-color) !important;
+        }
+
+        .border-accent {
+            border-color: var(--accent-color) !important;
+        }
+
+        /* Custom button styles */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--accent-color), #f59e0b);
+            border: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #f59e0b, var(--accent-color));
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile-specific improvements */
+        @media (max-width: 576px) {
+            .container {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+            
+            .card-body {
+                padding: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+            
+            .btn-group .btn {
+                width: auto;
+            }
+            
+            .d-flex.justify-content-between {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .d-flex.justify-content-between .btn {
+                width: 100%;
+            }
+        }
+
+        /* Improved spacing for mobile */
+        .py-4 {
+            padding-top: 2rem !important;
+            padding-bottom: 2rem !important;
+        }
+
+        @media (min-width: 768px) {
+            .py-4 {
+                padding-top: 3rem !important;
+                padding-bottom: 3rem !important;
+            }
+        }
+
+
+
+        /* Flash message improvements */
+        .alert {
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .alert {
+                margin: 0.5rem 0;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Main content improvements */
+        main {
+            min-height: calc(100vh - 200px);
+            padding: 1rem 0;
+        }
+
+        @media (min-width: 768px) {
+            main {
+                padding: 2rem 0;
+            }
+        }
+
+        /* Responsive grid improvements */
+        .row {
+            margin-left: -10px;
+            margin-right: -10px;
+        }
+
+        .col, .col-1, .col-2, .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9, .col-10, .col-11, .col-12,
+        .col-sm, .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12,
+        .col-md, .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12,
+        .col-lg, .col-lg-1, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-lg-10, .col-lg-11, .col-lg-12 {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .row {
+                margin-left: -15px;
+                margin-right: -15px;
+            }
+            
+            .col, .col-1, .col-2, .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9, .col-10, .col-11, .col-12,
+            .col-sm, .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12,
+            .col-md, .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12,
+            .col-lg, .col-lg-1, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-lg-10, .col-lg-11, .col-lg-12 {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+
+        /* Dropdown Fix CSS - Force override Bootstrap defaults */
+        .navbar .dropdown-menu {
+            border-radius: 10px !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15) !important;
+            border: none !important;
+            background: white !important;
+            min-width: 200px !important;
+            margin-top: 0.5rem !important;
+            padding: 0.5rem 0 !important;
+        }
+
+        /* More specific selectors to override Bootstrap */
+        .navbar .dropdown-menu .dropdown-item,
+        .navbar .dropdown-menu li a,
+        .navbar .dropdown-menu a.dropdown-item {
+            padding: 0.75rem 1rem !important;
+            transition: all 0.3s ease !important;
+            color: var(--dark-color) !important;
+            font-weight: 500 !important;
+            display: flex !important;
+            align-items: center !important;
+            text-decoration: none !important;
+            border: none !important;
+            background: transparent !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            position: relative !important;
+        }
+
+        .navbar .dropdown-menu .dropdown-item:hover,
+        .navbar .dropdown-menu li a:hover,
+        .navbar .dropdown-menu a.dropdown-item:hover {
+            background-color: var(--light-color) !important;
+            color: var(--primary-color) !important;
+            transform: translateX(5px) !important;
+            text-decoration: none !important;
+        }
+
+        .navbar .dropdown-menu .dropdown-item i,
+        .navbar .dropdown-menu li a i,
+        .navbar .dropdown-menu a.dropdown-item i {
+            font-size: 1.2rem !important;
+            margin-right: 0.5rem !important;
+            color: var(--primary-color) !important;
+            width: 20px !important;
+            text-align: center !important;
+            flex-shrink: 0 !important;
+            display: inline-block !important;
+        }
+
+        /* Force override any Bootstrap color defaults */
+        .navbar .dropdown-menu .dropdown-item:not(:hover),
+        .navbar .dropdown-menu li a:not(:hover),
+        .navbar .dropdown-menu a.dropdown-item:not(:hover) {
+            color: var(--dark-color) !important;
+            background-color: transparent !important;
+        }
+
+        .navbar .dropdown-menu .dropdown-item:hover,
+        .navbar .dropdown-menu li a:hover,
+        .navbar .dropdown-menu a.dropdown-item:hover {
+            color: var(--primary-color) !important;
+            background-color: var(--light-color) !important;
+        }
+
+        .dropdown-toggle::after {
+            margin-left: 8px !important;
+            transition: transform 0.3s ease !important;
+        }
+
+        .dropdown-toggle[aria-expanded="true"]::after {
+            transform: rotate(180deg) !important;
+        }
+
+        .navbar .dropdown-menu .dropdown-item:focus,
+        .navbar .dropdown-menu li a:focus,
+        .navbar .dropdown-menu a.dropdown-item:focus {
+            background-color: var(--light-color) !important;
+            color: var(--primary-color) !important;
+            box-shadow: none !important;
+        }
+
+        .navbar .dropdown-menu .dropdown-item:active,
+        .navbar .dropdown-menu li a:active,
+        .navbar .dropdown-menu a.dropdown-item:active {
+            background-color: var(--light-color) !important;
+            color: var(--primary-color) !important;
+        }
+
+        /* Additional override for Bootstrap's default dropdown styling */
+        .dropdown-item {
+            color: var(--dark-color) !important;
+            background-color: transparent !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .dropdown-item:hover {
+            color: var(--primary-color) !important;
+            background-color: var(--light-color) !important;
+        }
+
+        .dropdown-item i {
+            margin-right: 0.5rem !important;
+            color: var(--primary-color) !important;
+            width: 20px !important;
+            text-align: center !important;
+        }
+
+        /* Custom dropdown header styling - icons above text */
+        .dropdown-header-custom {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .dropdown-header-content {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            text-align: center !important;
+            line-height: 1.2 !important;
+        }
+
+        .dropdown-header-content i {
+            font-size: 1.2rem !important;
+            margin-bottom: 0 !important;
+            margin-right: 0.5rem !important;
+            display: inline !important;
+        }
+
+        .dropdown-header-content span {
+            font-size: 0.9rem !important;
+            font-weight: 500 !important;
+            white-space: nowrap !important;
+        }
+
+        /* Ensure dropdown headers align with other navbar items */
+        .navbar .nav-item.dropdown .nav-link {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 0.75rem 1rem !important;
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+                            <a class="navbar-brand" href="{{ url_for('public.index') }}">
+                <img src="{{ url_for('static', filename=get_club_logo()) }}" alt="MVP Logo">
+                <span>473 MVP Track and Field Club</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('public.index') }}">
+                            <i class="fas fa-home"></i> <span class="d-none d-md-inline">Home</span>
+                        </a>
+                    </li>
+                    {% if current_user.is_authenticated and current_user.role in ['admin', 'director', 'executive'] %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('dashboard.index') }}">
+                            <i class="fas fa-tachometer-alt"></i> <span class="d-none d-md-inline">Dashboard</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('calendar.index') }}">
+                            <i class="fas fa-calendar-alt"></i> <span class="d-none d-md-inline">Calendar</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('rankings.index') }}">
+                            <i class="fas fa-trophy"></i> <span class="d-none d-md-inline">Rankings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('news.index') }}">
+                            <i class="fas fa-newspaper"></i> <span class="d-none d-md-inline">News</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle dropdown-header-custom" href="#" id="meetInfoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="dropdown-header-content">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span class="d-none d-md-inline">Meet Info</span>
+                            </div>
+                        </a>
+                                                 <ul class="dropdown-menu" aria-labelledby="meetInfoDropdown">
+                             <li><a class="dropdown-item" href="{{ url_for('meets.index') }}">
+                                 <i class="fas fa-calendar-alt"></i> Meets
+                             </a></li>
+                             {% if current_user.is_authenticated and current_user.role in ['admin', 'director', 'executive'] %}
+                                                           <li><a class="dropdown-item" href="{{ url_for('teams.index') }}">
+                                  <i class="fas fa-flag"></i> Teams
+                              </a></li>
+                              <li><a class="dropdown-item" href="{{ url_for('events.index') }}">
+                                  <i class="fas fa-running"></i> Events
+                              </a></li>
+                              <li><a class="dropdown-item" href="{{ url_for('performances.index') }}">
+                                  <i class="fas fa-chart-line"></i> Performances
+                              </a></li>
+                             {% endif %}
+                         </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle dropdown-header-custom" href="#" id="clubInfoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="dropdown-header-content">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="d-none d-md-inline">Club Info</span>
+                            </div>
+                        </a>
+                                                 <ul class="dropdown-menu" aria-labelledby="clubInfoDropdown">
+                                                                                         <li><a class="dropdown-item" href="{{ url_for('public.mvp_history') }}">
+                                   <i class="fas fa-history"></i> Club History
+                               </a></li>
+                              <li><a class="dropdown-item" href="{{ url_for('coaches.index') }}">
+                                  <i class="fas fa-users-cog"></i> Our Coaches
+                              </a></li>
+                                                      <li><a class="dropdown-item" href="{{ url_for('athletes.index') }}">
+                            <i class="fas fa-users"></i> Athletes
+                        </a></li>
+                                                    <li><a class="dropdown-item" href="{{ url_for('management.index') }}">
+                            <i class="fas fa-crown"></i> MVP Management
+                        </a></li>
+                                                    <li><a class="dropdown-item" href="{{ url_for('public.club_registration') }}">
+                            <i class="fas fa-user-plus"></i> Club Registration
+                        </a></li>
+                              <li><a class="dropdown-item" href="{{ url_for('public.contact') }}">
+                                  <i class="fas fa-envelope"></i> Contact Us
+                              </a></li>
+                         </ul>
+                    </li>
+                    {% if current_user.is_authenticated and current_user.role in ['admin', 'director', 'executive'] %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.index') }}">
+                            <i class="fas fa-users-cog"></i> <span class="d-none d-md-inline">Users</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+                
+                <ul class="navbar-nav">
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user"></i> 
+                            <span class="d-none d-sm-inline">{{ current_user.username }}</span>
+                            <span class="d-none d-md-inline">({{ current_user.role }})</span>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.login') }}">
+                            <i class="fas fa-sign-in-alt"></i> <span class="d-none d-md-inline">Login</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('auth.register') }}">
+                            <i class="fas fa-user-plus"></i> <span class="d-none d-md-inline">Register</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>473 MVP Track and Field Club</h5>
+                    <p>Empowering athletes to reach their full potential through dedication, training, and excellence in track and field.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-envelope"></i> 473mvp@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> (473) 418-8618</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2025 473 MVP Track and Field Club. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

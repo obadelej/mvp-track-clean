@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Preview Club History - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1><i class="fas fa-eye"></i> Preview Club History</h1>
+                <div>
+                    <a href="{{ url_for('club_history.index') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Management
+                    </a>
+                    <a href="{{ url_for('public.mvp_history') }}" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> View Live Page
+                    </a>
+                </div>
+            </div>
+            <p class="text-muted">This is how your club history will appear on the public MVP History page.</p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero-section rounded mb-4">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Our History</h1>
+            <p class="lead mb-0">Celebrating the legacy and achievements of 473 MVP Track and Field Club</p>
+        </div>
+    </div>
+
+    <!-- Timeline Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0"><i class="fas fa-history"></i> Club Timeline</h2>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        {% if overview %}
+                        <!-- Overview Section -->
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-primary">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>{{ overview.title }}</h4>
+                                {% if overview.content %}
+                                    <div class="text-muted">{{ overview.content|safe }}</div>
+                                {% else %}
+                                    <p class="text-muted">No content available for this section.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <!-- Default Overview Placeholder -->
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-primary">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Brief Overview</h4>
+                                <p class="text-muted">No overview section found. Please add an "overview" section in the history management.</p>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if timeline_sections %}
+                            {% for section in timeline_sections %}
+                            <div class="timeline-item">
+                                                            <div class="timeline-marker bg-{{ (loop.index0 % 5) | random_color }}">
+                                <i class="fas fa-{{ (loop.index0 % 5) | random_icon }}"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>{{ section.title }}</h4>
+                                    {% if section.content %}
+                                        <div class="text-muted">{{ section.content|safe }}</div>
+                                    {% else %}
+                                        <p class="text-muted">No content available for this section.</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                        <!-- Default Timeline Placeholder -->
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-success">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>No Timeline Sections</h4>
+                                <p class="text-muted">No timeline sections found. Please add year-specific sections (2020, 2021, etc.) in the history management.</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h3 class="mb-3">Join Our Legacy</h3>
+                    <p class="mb-4">Be part of the 473 MVP Track and Field Club family and contribute to our continued success story.</p>
+                    <a href="{{ url_for('public.contact') }}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </a>
+                    <a href="{{ url_for('athletes.index') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-users"></i> Meet Our Athletes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Notice -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>Preview Mode:</strong> This is how your club history will appear to visitors. 
+                Make sure all sections have the content you want before publishing.
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .timeline {
+        position: relative;
+        padding: 20px 0;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #e9ecef;
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 40px;
+        padding-left: 80px;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: 20px;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 10px;
+        z-index: 1;
+    }
+
+    .timeline-content {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid var(--primary-color);
+    }
+
+    .timeline-content h4 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+
+    .timeline-content ul {
+        margin-bottom: 0;
+        padding-left: 20px;
+    }
+
+    .timeline-content li {
+        margin-bottom: 5px;
+    }
+
+    @media (max-width: 768px) {
+        .timeline::before {
+            left: 20px;
+        }
+        
+        .timeline-item {
+            padding-left: 60px;
+        }
+        
+        .timeline-marker {
+            left: 10px;
+            width: 18px;
+            height: 18px;
+            font-size: 8px;
+        }
+    }
+</style>
+{% endblock %}

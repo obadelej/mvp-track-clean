@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Performance - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-edit"></i> Edit Performance</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="athlete_id" class="form-label">Athlete *</label>
+                                    <select class="form-select" id="athlete_id" name="athlete_id" required>
+                                        <option value="">Select an athlete</option>
+                                        {% for athlete in athletes %}
+                                        <option value="{{ athlete.id }}" {% if performance.athlete_id == athlete.id %}selected{% endif %}>
+                                            {{ athlete.first_name }} {{ athlete.last_name }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="event_id" class="form-label">Event *</label>
+                                    <select class="form-select" id="event_id" name="event_id" required>
+                                        <option value="">Select an event</option>
+                                        {% for event in events %}
+                                        <option value="{{ event.id }}" {% if performance.event_id == event.id %}selected{% endif %}>
+                                            {{ event.event_code or event.event_name }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="meet_id" class="form-label">Meet</label>
+                                    <select class="form-select" id="meet_id" name="meet_id">
+                                        <option value="">Select a meet</option>
+                                        {% for meet in meets %}
+                                        <option value="{{ meet.id }}" {% if performance.meet_id == meet.id %}selected{% endif %}>
+                                            {{ meet.meet_name }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="team_id" class="form-label">Team</label>
+                                    <select class="form-select" id="team_id" name="team_id">
+                                        <option value="">Select a team</option>
+                                        {% for team in teams %}
+                                        <option value="{{ team.id }}" {% if performance.team_id == team.id %}selected{% endif %}>
+                                            {{ team.team_name }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="mark" class="form-label">Mark</label>
+                                    <input type="text" class="form-control" id="mark" name="mark" 
+                                           value="{{ display_mark or '' }}" 
+                                           placeholder="Enter mark (e.g., 10.5 or 1:30.25)">
+                                    <small class="form-text text-muted">
+                                        For running events, use format: mm:ss.00 or seconds (e.g., 1:30.25 or 90.25)<br>
+                                        For field events, use decimal format (e.g., 6.50)
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="wind" class="form-label">Wind</label>
+                                    <input type="number" class="form-control" id="wind" name="wind" step="0.1" 
+                                           value="{{ performance.wind or '' }}">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="date_done" class="form-label">Date</label>
+                                    <input type="date" class="form-control" id="date_done" name="date_done" 
+                                           value="{{ performance.date_done.strftime('%Y-%m-%d') if performance.date_done else '' }}">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('performances.index') }}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Performances
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save"></i> Update Performance
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

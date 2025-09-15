@@ -1,0 +1,370 @@
+[
+  {
+    "id": 64,
+    "start_date": "2025-09-13",
+    "end_date": "2025-09-22",
+    "activity": "WORLD ATHLETICS CHAMPIONSHIPS",
+    "venue": "TOKYO, JAPAN",
+    "created_at": "2025-08-29T03:54:58.437640"
+  },
+  {
+    "id": 66,
+    "start_date": "2025-09-22",
+    "end_date": "2025-09-26",
+    "activity": "HURDLES & POLE VAULT WORKSHOP",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437643"
+  },
+  {
+    "id": 67,
+    "start_date": "2025-09-25",
+    "end_date": "2025-09-25",
+    "activity": "COUNCIL MEETING",
+    "venue": "VIRTUAL",
+    "created_at": "2025-08-29T03:54:58.437644"
+  },
+  {
+    "id": 68,
+    "start_date": "2025-09-27",
+    "end_date": "2025-09-27",
+    "activity": "MOS CROSS COUNTRY CHAMPIONSHIPS",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437645"
+  },
+  {
+    "id": 71,
+    "start_date": "2025-10-11",
+    "end_date": "2025-10-11",
+    "activity": "MOS CROSS COUNTRY CHAMPIONSHIPS",
+    "venue": "PROGRESS PARK",
+    "created_at": "2025-08-29T03:54:58.437648"
+  },
+  {
+    "id": 73,
+    "start_date": "2025-10-18",
+    "end_date": "2025-10-18",
+    "activity": "CARIFTA PRE SELECTED TEAM TRAINING",
+    "venue": "STADIUM",
+    "created_at": "2025-08-29T03:54:58.437651"
+  },
+  {
+    "id": 74,
+    "start_date": "2025-10-26",
+    "end_date": "2025-10-26",
+    "activity": "10K ROAD RACE",
+    "venue": "GRAND ANSE TO STADIUM",
+    "created_at": "2025-08-29T03:54:58.437652"
+  },
+  {
+    "id": 75,
+    "start_date": "2025-11-01",
+    "end_date": "2025-11-01",
+    "activity": "CARIFTA PRE SELECTED TEAM TRAINING",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437654"
+  },
+  {
+    "id": 79,
+    "start_date": "2025-11-20",
+    "end_date": "2025-11-20",
+    "activity": "COUNCIL MEETING",
+    "venue": "VIRTUAL",
+    "created_at": "2025-08-29T03:54:58.437659"
+  },
+  {
+    "id": 80,
+    "start_date": "2025-11-22",
+    "end_date": "2025-11-23",
+    "activity": "PAN AM XC CHAMPIONSHIPS",
+    "venue": "COLOMBIA",
+    "created_at": "2025-08-29T03:54:58.437660"
+  },
+  {
+    "id": 81,
+    "start_date": "2025-12-13",
+    "end_date": "2025-12-13",
+    "activity": "NEVILLE GLEAN CLASSIC",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437661"
+  },
+  {
+    "id": 84,
+    "start_date": "2026-01-10",
+    "end_date": "2026-01-10",
+    "activity": "ADRIAN MITCHELL OPEN",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437665"
+  },
+  {
+    "id": 85,
+    "start_date": "2026-01-17",
+    "end_date": "2026-01-17",
+    "activity": "CARIFTA TRAINING",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437666"
+  },
+  {
+    "id": 86,
+    "start_date": "2026-01-24",
+    "end_date": "2026-01-24",
+    "activity": "CHARLIE GEORGE CLASSIC",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437667"
+  },
+  {
+    "id": 87,
+    "start_date": "2026-01-31",
+    "end_date": "2026-01-31",
+    "activity": "CARIFTA TRAINING",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437669"
+  },
+  {
+    "id": 89,
+    "start_date": "2026-02-17",
+    "end_date": "2026-02-17",
+    "activity": "COUNCIL MEETING",
+    "venue": "VIRTUAL",
+    "created_at": "2025-08-29T03:54:58.437671"
+  },
+  {
+    "id": 91,
+    "start_date": "2026-02-26",
+    "end_date": "2026-02-27",
+    "activity": "PHOTO FINISH TRAINING",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437673"
+  },
+  {
+    "id": 92,
+    "start_date": "2026-03-03",
+    "end_date": "2026-03-03",
+    "activity": "WESTERN SECONDARY SCHOOLS CHAMPIONSHIPS",
+    "venue": "CUTHBERT PETERS PARK",
+    "created_at": "2025-08-29T03:54:58.437674"
+  },
+  {
+    "id": 93,
+    "start_date": "2026-03-04",
+    "end_date": "2026-03-05",
+    "activity": "NATIONAL PRIMARY SCHOOL GAMES",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437676"
+  },
+  {
+    "id": 95,
+    "start_date": "2026-03-10",
+    "end_date": "2026-03-12",
+    "activity": "INTERCOL GAMES",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437677"
+  },
+  {
+    "id": 97,
+    "start_date": "2026-03-18",
+    "end_date": "2026-03-18",
+    "activity": "PRIVATE PRIMARY SCHOOLS GAMES",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437679"
+  },
+  {
+    "id": 101,
+    "start_date": "2026-04-04",
+    "end_date": "2026-04-06",
+    "activity": "CARIFTA GAMES",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437682"
+  },
+  {
+    "id": 102,
+    "start_date": "2026-04-25",
+    "end_date": "2026-04-26",
+    "activity": "CLASSIQUE LIGHTING CARIBBEAN SPORT MEET",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437683"
+  },
+  {
+    "id": 105,
+    "start_date": "2026-05-23",
+    "end_date": "2026-05-24",
+    "activity": "WHITSUNTIDE GAMES",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437685"
+  },
+  {
+    "id": 106,
+    "start_date": "2026-06-10",
+    "end_date": "2026-06-13",
+    "activity": "NACAC U18/U23 CHAMPIONSHIPS",
+    "venue": "TBD",
+    "created_at": "2025-08-29T03:54:58.437686"
+  },
+  {
+    "id": 108,
+    "start_date": "2026-07-11",
+    "end_date": "2026-07-11",
+    "activity": "ANNUAL GENERAL MEETING",
+    "venue": "KJAS",
+    "created_at": "2025-08-29T03:54:58.437688"
+  },
+  {
+    "id": 110,
+    "start_date": "2026-08-10",
+    "end_date": "2026-08-16",
+    "activity": "WORLD ATHLETICS U20 CHAMPIONSHIPS",
+    "venue": "EUGENE, OREGON, USA",
+    "created_at": "2025-08-29T03:54:58.437689"
+  },
+  {
+    "id": 112,
+    "start_date": "2025-09-07",
+    "end_date": "2025-09-07",
+    "activity": "5K ROAD RACE",
+    "venue": "AIRPORT TO MORNE ROUGE",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 113,
+    "start_date": "2025-09-13",
+    "end_date": "2025-09-13",
+    "activity": "MOS CROSS COUNTRY CHAMPIONSHIPS",
+    "venue": "SAASS GROUNDS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 115,
+    "start_date": "2025-09-20",
+    "end_date": "2025-09-20",
+    "activity": "MOS CROSS COUNTRY CHAMPIONSHIPS",
+    "venue": "LA SAGESSE PLAYING FIELD",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 119,
+    "start_date": "2025-10-01",
+    "end_date": "2025-10-03",
+    "activity": "PHOTO FINISH & FIELD LYNX TRAINING",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 120,
+    "start_date": "2025-10-04",
+    "end_date": "2025-10-04",
+    "activity": "MINI MEET #1",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 122,
+    "start_date": "2025-10-14",
+    "end_date": "2025-10-22",
+    "activity": "OFFICIALS WORKSHOP",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 132,
+    "start_date": "2025-12-15",
+    "end_date": "2025-12-20",
+    "activity": "CARIFTA CAMP",
+    "venue": "NEWLO, ST JOHN\u2019S",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 133,
+    "start_date": "2026-01-03",
+    "end_date": "2026-01-03",
+    "activity": "CARIFTA TRAINING",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 138,
+    "start_date": "2026-02-08",
+    "end_date": "2026-02-08",
+    "activity": "INDEPENDENCE ROAD RELAY",
+    "venue": "NEWLO TO TANTEEN",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 140,
+    "start_date": "2026-02-21",
+    "end_date": "2026-02-21",
+    "activity": "IMA NATIONAL RELAY MEET",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 144,
+    "start_date": "2026-03-07",
+    "end_date": "2026-03-07",
+    "activity": "CARIFTA TRAINING",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 146,
+    "start_date": "2026-03-14",
+    "end_date": "2026-03-14",
+    "activity": "CARIFTA TRAINING",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 148,
+    "start_date": "2026-03-20",
+    "end_date": "2026-03-22",
+    "activity": "WORLD ATHLETICS INDOORS CHAMPIONSHIPS",
+    "venue": "POLAND",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 149,
+    "start_date": "2026-03-21",
+    "end_date": "2026-03-21",
+    "activity": "CARIFTA TRAINING",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 150,
+    "start_date": "2026-03-28",
+    "end_date": "2026-03-31",
+    "activity": "CARIFTA CAMP",
+    "venue": "NEWLO",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 153,
+    "start_date": "2026-05-02",
+    "end_date": "2026-05-03",
+    "activity": "WORLD ATHLETICS RELAYS",
+    "venue": "TBC",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 154,
+    "start_date": "2026-05-09",
+    "end_date": "2026-05-09",
+    "activity": "ST. DAVID\u2019S TRACKBLAZERS MEET",
+    "venue": "LA SAGESSE",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 155,
+    "start_date": "2026-05-23",
+    "end_date": "2026-05-24",
+    "activity": "WHITSUNTIDE GAMES",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  },
+  {
+    "id": 157,
+    "start_date": "2026-07-03",
+    "end_date": "2026-07-04",
+    "activity": "AGE GROUP (U13 & U15) CHAMPIONSHIPS",
+    "venue": "KJAS",
+    "created_at": "2025-08-28T22:55:17.346933"
+  }
+]

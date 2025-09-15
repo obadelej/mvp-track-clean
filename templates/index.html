@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+
+{% block title %}Home - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-6 text-center text-lg-start">
+                <h1>Welcome to 473 MVP Track and Field Club</h1>
+                <p class="lead">Empowering athletes to reach their full potential through dedication, training, and excellence in track and field.</p>
+                {% if not current_user.is_authenticated %}
+                <div class="mt-4">
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg me-2 me-md-3 mb-2 mb-md-0">
+                        <i class="fas fa-user-plus"></i> Join Now
+                    </a>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                </div>
+                {% else %}
+                <div class="mt-4">
+                    {% if current_user.role in ['admin', 'director', 'executive'] %}
+                    <a href="{{ url_for('dashboard.index') }}" class="btn btn-light btn-lg me-2 me-md-3 mb-2 mb-md-0">
+                        <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                    </a>
+                    {% endif %}
+                    <a href="{{ url_for('athletes.index') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-users"></i> View Athletes
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            <div class="col-12 col-lg-6 text-center mt-4 mt-lg-0">
+                <img src="{{ url_for('static', filename=get_club_logo()) }}" alt="MVP Logo" class="img-fluid" style="max-width: 300px; max-width: 400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- News & Updates Section -->
+<section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-4 fw-bold">News & Updates</h2>
+                <p class="lead text-muted">Stay updated with the latest track and field news in Grenada and club activities</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% if recent_news %}
+                {% for news in recent_news %}
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        {% if news.photo %}
+                        <img src="{{ url_for('static', filename=news.photo) }}" class="card-img-top" alt="{{ news.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-newspaper fa-3x text-muted"></i>
+                        </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ news.title }}</h5>
+                            <p class="card-text text-muted">
+                                <small>
+                                    <i class="fas fa-user"></i> {{ news.author }} | 
+                                    <i class="fas fa-calendar"></i> {{ news.date.strftime('%B %d, %Y') }}
+                                </small>
+                            </p>
+                            <p class="card-text">{{ news.info[:150] }}{% if news.info|length > 150 %}...{% endif %}</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="{{ url_for('news.detail', news_id=news.id) }}" class="btn btn-outline-primary btn-sm">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <i class="fas fa-newspaper fa-3x text-muted mb-3"></i>
+                            <h5 class="card-title">No News Yet</h5>
+                            <p class="card-text text-muted">Check back soon for updates about track and field in Grenada and club activities.</p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        {% if current_user.is_authenticated and current_user.role in ['admin', 'director', 'executive'] %}
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <a href="{{ url_for('news.index') }}" class="btn btn-primary">
+                    <i class="fas fa-newspaper"></i> Manage News & Updates
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-4 fw-bold">Why Choose 473 MVP?</h2>
+                <p class="lead text-muted">We provide comprehensive track and field management solutions</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-users fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Athlete Management</h5>
+                        <p class="card-text">Comprehensive athlete profiles with performance tracking, personal bests, and event participation.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12 col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-chart-line fa-3x text-accent"></i>
+                        </div>
+                        <h5 class="card-title">Performance Analytics</h5>
+                        <p class="card-text">Track and analyze athlete performances across different events and meets with detailed statistics.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12 col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-calendar-alt fa-3x text-accent"></i>
+                        </div>
+                        <h5 class="card-title">Meet Management</h5>
+                        <p class="card-text">Organize and manage track meets, events, and competitions with ease.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5" style="background-color: #fef2f2;">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-6 col-md-3 mb-4">
+                <div class="stats-card">
+                    <div class="stats-number">{{ athletes_count }}</div>
+                    <div class="stats-label">Athletes</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 mb-4">
+                <div class="stats-card">
+                    <div class="stats-number">{{ events_count }}</div>
+                    <div class="stats-label">Events</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 mb-4">
+                <div class="stats-card">
+                    <div class="stats-number">{{ meets_count }}</div>
+                    <div class="stats-label">Meets</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 mb-4">
+                <div class="stats-card">
+                    <div class="stats-number">{{ performances_count }}</div>
+                    <div class="stats-label">Performances</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Activity Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Recent Athletes -->
+            <div class="col-12 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-users"></i> Recent Athletes</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if recent_athletes %}
+                            <div class="list-group list-group-flush">
+                                {% for athlete in recent_athletes %}
+                                <div class="list-group-item d-flex align-items-center">
+                                    <div class="me-3">
+                                        <img src="{{ url_for('static', filename=athlete.image_link if athlete.image_link else 'img/athletes/male_placeholder.png' if athlete.gender == 'M' else 'img/athletes/female_placeholder.png') }}" 
+                                             alt="{{ athlete.first_name }} {{ athlete.last_name }}" 
+                                             class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;"
+                                             onerror="this.src='{{ url_for('static', filename='img/athletes/male_placeholder.png' if athlete.gender == 'M' else 'img/athletes/female_placeholder.png') }}'">
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">{{ athlete.first_name }} {{ athlete.last_name }}</h6>
+                                        <small class="text-muted">{{ athlete.gender }}</small>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text-muted">No athletes registered yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+                         <!-- Upcoming Events -->
+             <div class="col-12 col-lg-4 mb-4">
+                 <div class="card h-100">
+                     <div class="card-header bg-success text-white">
+                         <h5 class="mb-0"><i class="fas fa-calendar-alt"></i> Upcoming Events (Next 30 Days)</h5>
+                     </div>
+                     <div class="card-body">
+                         {% if upcoming_events %}
+                             <div class="list-group list-group-flush">
+                                 {% for event in upcoming_events %}
+                                 <div class="list-group-item">
+                                     <h6 class="mb-1">{{ event.activity }}</h6>
+                                     <p class="mb-1 text-muted">{{ event.venue }}</p>
+                                     <small class="text-muted">
+                                         {{ event.start_date.strftime('%B %d, %Y') }}
+                                         {% if event.end_date and event.end_date != event.start_date %}
+                                             - {{ event.end_date.strftime('%B %d, %Y') }}
+                                         {% endif %}
+                                     </small>
+                                 </div>
+                                 {% endfor %}
+                             </div>
+                         {% else %}
+                             <p class="text-muted">No upcoming events scheduled for the next 30 days.</p>
+                         {% endif %}
+                     </div>
+                 </div>
+             </div>
+
+            <!-- Recent Performances -->
+            <div class="col-12 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-chart-line"></i> Recent Performances</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if recent_performances %}
+                            <div class="list-group list-group-flush">
+                                {% for performance in recent_performances %}
+                                <div class="list-group-item">
+                                    <h6 class="mb-1">
+                                        {% if performance.athlete %}
+                                            {{ performance.athlete.first_name }} {{ performance.athlete.last_name }}
+                                        {% else %}
+                                            Unknown Athlete
+                                        {% endif %}
+                                    </h6>
+                                    <p class="mb-1 text-muted">
+                                        {% if performance.event %}
+                                            {{ performance.event.event_name }}
+                                        {% else %}
+                                            Unknown Event
+                                        {% endif %}
+                                        - {{ performance.mark }}
+                                    </p>
+                                    <small class="text-muted">
+                                        {% if performance.date_done %}
+                                            {{ performance.date_done.strftime('%B %d, %Y') }}
+                                        {% endif %}
+                                    </small>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text-muted">No recent performances recorded.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8 text-center">
+                <h2>Ready to Get Started?</h2>
+                <p class="lead mb-4">Join our community of dedicated athletes and coaches today.</p>
+                {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </a>
+                {% else %}
+                {% if current_user.role in ['admin', 'director', 'executive'] %}
+                <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-tachometer-alt"></i> Access Dashboard
+                </a>
+                {% else %}
+                <a href="{{ url_for('athletes.index') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-users"></i> View Athletes
+                </a>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

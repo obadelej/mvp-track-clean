@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}Users - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-users-cog"></i> Registered Users
+            </h1>
+            <p class="lead text-muted">Manage all registered users in the system. New registrations are automatically assigned the Athlete role.</p>
+        </div>
+        <div class="col-md-4 text-end">
+            {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                            <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Add User
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" id="searchUser" placeholder="Search users...">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="filterRole">
+                                <option value="">All Roles</option>
+                                <option value="admin">Admin</option>
+                                <option value="director">Director</option>
+                                <option value="executive">Executive</option>
+                                <option value="athlete">Athlete</option>
+                                <option value="parent">Parent</option>
+                                <option value="supporter">Supporter</option>
+                                <option value="coach">Coach</option>
+                                <option value="guest">Guest</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-primary w-100" onclick="filterUsers()">
+                                <i class="fas fa-search"></i> Filter
+                            </button>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-secondary w-100" onclick="resetFilters()">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fas fa-list"></i> All Registered Users
+                <span class="badge bg-primary ms-2" id="userCount">{{ users|length }}</span>
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        {% for user in users %}
+                        <tr class="user-row" 
+                            data-username="{{ user.username }}" 
+                            data-role="{{ user.role }}">
+                            <td>{{ user.id }}</td>
+                            <td>
+                                <strong>{{ user.username }}</strong>
+                                {% if user.id == current_user.id %}
+                                    <span class="badge bg-success ms-2">You</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.role == 'admin' %}
+                                    <span class="badge bg-danger">{{ user.role|title }}</span>
+                                {% elif user.role == 'director' %}
+                                    <span class="badge bg-danger">{{ user.role|title }}</span>
+                                {% elif user.role == 'executive' %}
+                                    <span class="badge bg-danger">{{ user.role|title }}</span>
+                                {% elif user.role == 'athlete' %}
+                                    <span class="badge bg-primary">{{ user.role|title }}</span>
+                                {% elif user.role == 'parent' %}
+                                    <span class="badge bg-info">{{ user.role|title }}</span>
+                                {% elif user.role == 'supporter' %}
+                                    <span class="badge bg-success">{{ user.role|title }}</span>
+                                {% elif user.role == 'coach' %}
+                                    <span class="badge bg-warning text-dark">{{ user.role|title }}</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ user.role|title }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.created_at %}
+                                    {{ user.created_at.strftime('%Y-%m-%d %H:%M') }}
+                                {% else %}
+                                    <span class="text-muted">N/A</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if current_user.is_authenticated and current_user.role in ['admin', 'director', 'executive'] %}
+                                    {% if user.id != current_user.id %}
+                                    <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-warning btn-sm" onclick="editUser({{ user.id }})">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </button>
+                                        <button type="button" class="btn btn-danger btn-sm" onclick="deleteUser({{ user.id }}, '{{ user.username }}')">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </div>
+                                    {% else %}
+                                    <span class="text-muted">Current User</span>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted">No Actions</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Results Message -->
+    <div id="noResults" class="text-center py-5" style="display: none;">
+        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">No users found</h4>
+        <p class="text-muted">Try adjusting your search criteria</p>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteUserModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete user <strong id="deleteUserName"></strong>?</p>
+                <p class="text-danger"><strong>Warning:</strong> This action cannot be undone and will permanently remove the user from the system.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteUser">Delete User</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let userToDelete = null;
+
+function filterUsers() {
+    const searchTerm = document.getElementById('searchUser').value.toLowerCase();
+    const roleFilter = document.getElementById('filterRole').value;
+    
+    const userRows = document.querySelectorAll('.user-row');
+    let visibleCount = 0;
+    
+    userRows.forEach(row => {
+        const username = row.dataset.username.toLowerCase();
+        const role = row.dataset.role;
+        
+        const matchesSearch = username.includes(searchTerm);
+        const matchesRole = !roleFilter || role === roleFilter;
+        
+        if (matchesSearch && matchesRole) {
+            row.style.display = 'table-row';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    
+    // Update count
+    document.getElementById('userCount').textContent = visibleCount;
+    
+    // Show/hide no results message
+    const noResults = document.getElementById('noResults');
+    if (visibleCount === 0) {
+        noResults.style.display = 'block';
+    } else {
+        noResults.style.display = 'none';
+    }
+}
+
+function resetFilters() {
+    document.getElementById('searchUser').value = '';
+    document.getElementById('filterRole').value = '';
+    filterUsers();
+}
+
+function editUser(userId) {
+    window.location.href = `/user/edit/${userId}`;
+}
+
+function deleteUser(userId, username) {
+    userToDelete = userId;
+    document.getElementById('deleteUserName').textContent = username;
+    const deleteModal = new bootstrap.Modal(document.getElementById('deleteUserModal'));
+    deleteModal.show();
+}
+
+document.getElementById('confirmDeleteUser').addEventListener('click', function() {
+    if (userToDelete) {
+        fetch(`/user/delete/${userToDelete}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        }).then(response => {
+            if (response.ok) {
+                window.location.reload();
+            } else {
+                alert('Error deleting user');
+            }
+        });
+    }
+});
+
+// Search functionality
+document.getElementById('searchUser').addEventListener('input', filterUsers);
+document.getElementById('filterRole').addEventListener('change', filterUsers);
+
+// Initialize filters on page load
+document.addEventListener('DOMContentLoaded', function() {
+    filterUsers();
+});
+</script>
+{% endblock %}

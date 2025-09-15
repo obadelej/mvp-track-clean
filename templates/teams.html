@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Teams - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-flag"></i> Teams
+            </h1>
+            <p class="lead text-muted">Manage and view all teams in the club</p>
+        </div>
+        <div class="col-md-4 text-end">
+            {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                            <a href="{{ url_for('teams.add') }}" class="btn btn-success">
+                <i class="fas fa-plus"></i> Add Team
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Teams Grid -->
+    <div class="row">
+        {% for team in teams %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title">{{ team.team_name }}</h5>
+                        <span class="badge bg-primary">{{ team.team_code }}</span>
+                    </div>
+                    
+                    <p class="card-text text-muted">
+                        {% if team.team_base %}
+                            <i class="fas fa-map-marker-alt"></i> {{ team.team_base }}
+                        {% else %}
+                            <i class="fas fa-info-circle"></i> No base location specified
+                        {% endif %}
+                    </p>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary btn-sm" onclick="viewTeamDetails({{ team.id }})">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                        {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-warning btn-sm" onclick="editTeam({{ team.id }})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteTeam({{ team.id }})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if not teams %}
+    <div class="text-center py-5">
+        <i class="fas fa-flag fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">No teams found</h4>
+        <p class="text-muted">Get started by adding your first team.</p>
+        {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                        <a href="{{ url_for('teams.add') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Team
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- Team Details Modal -->
+<div class="modal fade" id="teamDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Team Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="teamDetailsContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function viewTeamDetails(teamId) {
+    // This would typically fetch team details from an API
+    // For now, we'll show a placeholder
+    const modal = new bootstrap.Modal(document.getElementById('teamDetailsModal'));
+    document.getElementById('teamDetailsContent').innerHTML = `
+        <div class="text-center">
+            <i class="fas fa-spinner fa-spin fa-2x text-muted"></i>
+            <p class="mt-2">Loading team details...</p>
+        </div>
+    `;
+    modal.show();
+}
+
+function editTeam(teamId) {
+    window.location.href = `/team/edit/${teamId}`;
+}
+
+function deleteTeam(teamId) {
+    if (confirm('Are you sure you want to delete this team? This action cannot be undone.')) {
+        fetch(`/team/delete/${teamId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        }).then(response => {
+            if (response.ok) {
+                window.location.reload();
+            } else {
+                alert('Error deleting team');
+            }
+        });
+    }
+}
+</script>
+{% endblock %}

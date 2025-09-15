@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+{% block title %}473 MVP Track Club - Membership Form{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h2 class="mb-0">473 MVP Track Club</h2>
+                    <h4 class="mb-0">473 MVP MEMBERSHIP FORM</h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <div class="alert alert-info">
+                            <h5><i class="fas fa-info-circle"></i> Registration Options</h5>
+                            <p class="mb-2"><strong>Option 1:</strong> Fill out this form online and submit - we'll automatically generate a PDF and email it to the club.</p>
+                            <p class="mb-0"><strong>Option 2:</strong> Download the blank form to print and fill out manually.</p>
+                        </div>
+                        <a href="{{ url_for('static', filename='473MVP Registration Form-Fillable.pdf') }}" 
+                           class="btn btn-secondary" 
+                           download="473MVP Registration Form-Fillable.pdf">
+                            <i class="fas fa-download"></i> Download Blank Form for Manual Filling
+                        </a>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('public.club_registration') }}">
+                        <div class="section mb-4">
+                            <div class="section-header bg-light p-3 border rounded">
+                                <h5 class="mb-0 fw-bold">MEMBER INFORMATION</h5>
+                            </div>
+                            
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Membership Type:</label>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <div class="form-check">
+                                            <input type="radio" id="athlete" name="membership_type" value="athlete" class="form-check-input">
+                                            <label for="athlete" class="form-check-label">Athlete</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="radio" id="parent" name="membership_type" value="parent" class="form-check-input">
+                                            <label for="parent" class="form-check-label">Parent</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="radio" id="sponsor" name="membership_type" value="sponsor" class="form-check-input">
+                                            <label for="sponsor" class="form-check-label">Sponsor</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="radio" id="supporter" name="membership_type" value="supporter" class="form-check-input">
+                                            <label for="supporter" class="form-check-label">Supporter</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label fw-bold">NAME:</label>
+                                    <input type="text" id="name" name="name" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="surname" class="form-label fw-bold">SURNAME:</label>
+                                    <input type="text" id="surname" name="surname" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">GENDER:</label>
+                                    <div class="d-flex gap-3">
+                                        <div class="form-check">
+                                            <input type="radio" id="male" name="gender" value="male" class="form-check-input">
+                                            <label for="male" class="form-check-label">Male</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="radio" id="female" name="gender" value="female" class="form-check-input">
+                                            <label for="female" class="form-check-label">Female</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="dob" class="form-label fw-bold">DATE OF BIRTH:</label>
+                                    <input type="date" id="dob" name="dob" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <label for="address" class="form-label fw-bold">ADDRESS:</label>
+                                    <input type="text" id="address" name="address" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label fw-bold">PHONE:</label>
+                                    <input type="tel" id="phone" name="phone" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label fw-bold">EMAIL:</label>
+                                    <input type="email" id="email" name="email" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-3">
+                                    <label for="age" class="form-label fw-bold">AGE:</label>
+                                    <input type="text" id="age" name="age" class="form-control">
+                                </div>
+                                <div class="col-md-9">
+                                    <label for="medical" class="form-label fw-bold">MEDICAL CONDITIONS:</label>
+                                    <input type="text" id="medical" name="medical" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-3">
+                                    <label for="height" class="form-label fw-bold">HEIGHT:</label>
+                                    <input type="text" id="height" name="height" class="form-control">
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="form-label fw-bold">COVID VACCINATION:</label>
+                                    <div class="d-flex gap-3">
+                                        <div class="form-check">
+                                            <input type="radio" id="covid_yes" name="covid_vaccination" value="yes" class="form-check-input">
+                                            <label for="covid_yes" class="form-check-label">Yes</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="radio" id="covid_no" name="covid_vaccination" value="no" class="form-check-input">
+                                            <label for="covid_no" class="form-check-label">No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-3">
+                                    <label for="weight" class="form-label fw-bold">WEIGHT:</label>
+                                    <input type="text" id="weight" name="weight" class="form-control">
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="form-label fw-bold">DOCTOR'S CLEARANCE TO TRAIN:</label>
+                                    <div class="d-flex gap-3">
+                                        <div class="form-check">
+                                            <input type="radio" id="clearance_yes" name="doctors_clearance" value="yes" class="form-check-input">
+                                            <label for="clearance_yes" class="form-check-label">Yes</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="radio" id="clearance_no" name="doctors_clearance" value="no" class="form-check-input">
+                                            <label for="clearance_no" class="form-check-label">No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label for="school" class="form-label fw-bold">SCHOOL:</label>
+                                    <input type="text" id="school" name="school" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="grade" class="form-label fw-bold">GRADE/FORM:</label>
+                                    <input type="text" id="grade" name="grade" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">EVENTS TABLE:</label>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>EVENTS</th>
+                                                    <th>PERSONAL BEST</th>
+                                                    <th>DATE</th>
+                                                    <th>MEET & LOCATION</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><input type="text" name="event1" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="pb1" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="date1" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="meet1" class="form-control border-0" style="background: transparent;"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><input type="text" name="event2" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="pb2" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="date2" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="meet2" class="form-control border-0" style="background: transparent;"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><input type="text" name="event3" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="pb3" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="date3" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="meet3" class="form-control border-0" style="background: transparent;"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><input type="text" name="event4" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="pb4" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="date4" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="meet4" class="form-control border-0" style="background: transparent;"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><input type="text" name="event5" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="pb5" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="date5" class="form-control border-0" style="background: transparent;"></td>
+                                                    <td><input type="text" name="meet5" class="form-control border-0" style="background: transparent;"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section mb-4">
+                            <div class="section-header bg-light p-3 border rounded">
+                                <h5 class="mb-0 fw-bold">PARENT/GUARDIAN INFORMATION</h5>
+                            </div>
+                            
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <label for="mother" class="form-label fw-bold">MOTHER/GUARDIAN:</label>
+                                    <input type="text" id="mother" name="mother" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <label for="mother_address" class="form-label fw-bold">ADDRESS:</label>
+                                    <input type="text" id="mother_address" name="mother_address" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label for="mother_phone" class="form-label fw-bold">PHONE:</label>
+                                    <input type="tel" id="mother_phone" name="mother_phone" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="mother_email" class="form-label fw-bold">EMAIL:</label>
+                                    <input type="email" id="mother_email" name="mother_email" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <label for="father" class="form-label fw-bold">FATHER/GUARDIAN:</label>
+                                    <input type="text" id="father" name="father" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <label for="father_address" class="form-label fw-bold">ADDRESS:</label>
+                                    <input type="text" id="father_address" name="father_address" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label for="father_phone" class="form-label fw-bold">PHONE:</label>
+                                    <input type="tel" id="father_phone" name="father_phone" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="father_email" class="form-label fw-bold">EMAIL:</label>
+                                    <input type="email" id="father_email" name="father_email" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section mb-4">
+                            <div class="section-header bg-light p-3 border rounded">
+                                <h5 class="mb-0 fw-bold">SIGNATURES OF APPROVAL</h5>
+                            </div>
+                            
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label for="parent_signature" class="form-label fw-bold">PARENT/GUARDIAN SIGNATURE:</label>
+                                    <input type="text" id="parent_signature" name="parent_signature" class="form-control" style="border-bottom: 2px solid #000; border-top: none; border-left: none; border-right: none; background: transparent; font-family: cursive; font-size: 16px;">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="parent_date" class="form-label fw-bold">DATE:</label>
+                                    <input type="date" id="parent_date" name="parent_date" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane"></i> Submit Registration & Send PDF to Club
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @media print {
+        .btn, .navbar, .footer {
+            display: none !important;
+        }
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .card-header {
+            background: #f9f9f9 !important;
+            color: #000 !important;
+        }
+        body {
+            margin: 0;
+            padding: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Add some basic form validation
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('form');
+        
+        // Auto-calculate age from date of birth
+        const dobInput = document.getElementById('dob');
+        const ageInput = document.getElementById('age');
+        
+        dobInput.addEventListener('change', function() {
+            if (this.value) {
+                const birthDate = new Date(this.value);
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                
+                ageInput.value = age;
+            }
+        });
+    });
+</script>
+{% endblock %}
+    

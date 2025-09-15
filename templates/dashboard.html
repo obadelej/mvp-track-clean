@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </h1>
+            <p class="lead text-muted">Welcome back, {{ current_user.username }}!</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-5">
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ athletes|default(0) }}</div>
+                <div class="stats-label">Total Athletes</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ teams|default(0) }}</div>
+                <div class="stats-label">Teams</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ events|default(0) }}</div>
+                <div class="stats-label">Events</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ meets|default(0) }}</div>
+                <div class="stats-label">Meets</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-bolt"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <a href="{{ url_for('athletes.index') }}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-users"></i><br>
+                                <span class="d-none d-sm-inline">View Athletes</span><span class="d-inline d-sm-none">Athletes</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a href="{{ url_for('teams.index') }}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-flag"></i><br>
+                                <span class="d-none d-sm-inline">Manage Teams</span><span class="d-inline d-sm-none">Teams</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a href="{{ url_for('events.index') }}" class="btn btn-gold w-100">
+                                <i class="fas fa-running"></i><br>
+                                <span class="d-none d-sm-inline">View Events</span><span class="d-inline d-sm-none">Events</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a href="{{ url_for('performances.index') }}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-chart-line"></i><br>
+                                <span class="d-none d-sm-inline">Performance Data</span><span class="d-inline d-sm-none">Performance</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row">
+        <div class="col-12 col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-clock"></i> Recent Athletes</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_athletes %}
+                    <div class="list-group list-group-flush">
+                        {% for athlete in recent_athletes %}
+                        <a href="{{ url_for('athletes.detail', athlete_id=athlete.id) }}" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ athlete.first_name }} {{ athlete.last_name }}</h6>
+                                <small class="text-muted">{{ athlete.birth_date.strftime('%Y-%m-%d') if athlete.birth_date else 'N/A' }}</small>
+                            </div>
+                            <small class="text-muted">{{ athlete.email or 'No email' }}</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No recent athletes to display.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-calendar"></i> Upcoming Meets</h5>
+                </div>
+                <div class="card-body">
+                    {% if upcoming_meets %}
+                    <div class="list-group list-group-flush">
+                        {% for meet in upcoming_meets %}
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ meet.meet_name }}</h6>
+                                <small class="text-muted">{{ meet.start_date.strftime('%Y-%m-%d') if meet.start_date else 'TBD' }}</small>
+                            </div>
+                            <small class="text-muted">{{ meet.location or 'Location TBD' }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No upcoming meets scheduled.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Actions -->
+    {% if current_user.is_authenticated and current_user.role == 'admin' %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-cog"></i> Admin Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-2">
+                            <a href="{{ url_for('athletes.add') }}" class="btn btn-success w-100">
+                                <i class="fas fa-user-plus"></i><br>
+                                <span class="d-none d-sm-inline">Add Athlete</span><span class="d-inline d-sm-none">Athlete</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <a href="{{ url_for('teams.add') }}" class="btn btn-info w-100">
+                                <i class="fas fa-plus"></i><br>
+                                <span class="d-none d-sm-inline">Add Team</span><span class="d-inline d-sm-none">Team</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <a href="{{ url_for('events.add') }}" class="btn btn-warning w-100">
+                                <i class="fas fa-plus"></i><br>
+                                <span class="d-none d-sm-inline">Add Event</span><span class="d-inline d-sm-none">Event</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <a href="{{ url_for('meets.add') }}" class="btn btn-primary w-100">
+                                <i class="fas fa-plus"></i><br>
+                                <span class="d-none d-sm-inline">Add Meet</span><span class="d-inline d-sm-none">Meet</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <a href="{{ url_for('performances.add') }}" class="btn btn-secondary w-100">
+                                <i class="fas fa-plus"></i><br>
+                                <span class="d-none d-sm-inline">Add Performance</span><span class="d-inline d-sm-none">Performance</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <a href="{{ url_for('club_settings.index') }}" class="btn btn-dark w-100">
+                                <i class="fas fa-cog"></i><br>
+                                <span class="d-none d-sm-inline">Club Settings</span><span class="d-inline d-sm-none">Settings</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <a href="{{ url_for('club_history.index') }}" class="btn btn-success w-100">
+                                <i class="fas fa-history"></i><br>
+                                <span class="d-none d-sm-inline">Club History</span><span class="d-inline d-sm-none">History</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <a href="{{ url_for('faq.index') }}" class="btn btn-info w-100">
+                                <i class="fas fa-question-circle"></i><br>
+                                <span class="d-none d-sm-inline">FAQ Management</span><span class="d-inline d-sm-none">FAQ</span>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <a href="{{ url_for('photo_management.photo_management') }}" class="btn btn-warning w-100">
+                                <i class="fas fa-images"></i><br>
+                                <span class="d-none d-sm-inline">Photo Management</span><span class="d-inline d-sm-none">Photos</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

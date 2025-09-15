@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Add Calendar Event - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-plus-circle"></i> Add Calendar Event
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="activity" class="form-label">
+                                <i class="fas fa-running"></i> Activity/Event Name *
+                            </label>
+                            <input type="text" class="form-control" id="activity" name="activity" 
+                                   placeholder="e.g., Regional Championship, Training Session, Team Meeting" 
+                                   required>
+                            <div class="form-text">Enter a descriptive name for the calendar event</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="start_date" class="form-label">
+                                        <i class="fas fa-calendar"></i> Start Date *
+                                    </label>
+                                    <input type="date" class="form-control" id="start_date" name="start_date" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="end_date" class="form-label">
+                                        <i class="fas fa-calendar-check"></i> End Date
+                                    </label>
+                                    <input type="date" class="form-control" id="end_date" name="end_date">
+                                    <div class="form-text">Leave blank if it's a single-day event</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="venue" class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> Venue/Location
+                            </label>
+                            <input type="text" class="form-control" id="venue" name="venue" 
+                                   placeholder="e.g., National Stadium, Training Ground, Club Office">
+                            <div class="form-text">Enter the location where the event will take place</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('calendar.index') }}" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Add Event
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Set minimum date to today for start_date
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('start_date').min = today;
+    
+    // Update end_date minimum when start_date changes
+    document.getElementById('start_date').addEventListener('change', function() {
+        const startDate = this.value;
+        const endDateInput = document.getElementById('end_date');
+        endDateInput.min = startDate;
+        
+        // If end_date is before start_date, clear it
+        if (endDateInput.value && endDateInput.value < startDate) {
+            endDateInput.value = '';
+        }
+    });
+});
+</script>
+{% endblock %}

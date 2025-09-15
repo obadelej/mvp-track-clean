@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "first_name": "Albert",
+    "last_name": "Joseph",
+    "gender": "Male",
+    "bio": "Head Coach Albert Joseph brings over 15 years of experience in track and field coaching, specializing in sprints and hurdles. A former national-level athlete himself, Coach Albert has developed numerous regional and national champions. His coaching philosophy emphasizes technical excellence, mental toughness, and character development. He holds certifications in sports science and has been instrumental in building 473 MVP into one of the region's premier track and field programs.",
+    "image_link": null,
+    "role": "Head Coach",
+    "area": "Sprints & Hurdles"
+  },
+  {
+    "id": 2,
+    "first_name": "Shana",
+    "last_name": "Perrote",
+    "gender": "Female",
+    "bio": "Assistant Coach Shana Perrote is a dedicated specialist in sprints and hurdles, bringing her passion for speed and technique to our athletes. With a background in sports education and over 8 years of coaching experience, Coach Shana excels at developing young talent and refining sprint mechanics. She is known for her attention to detail and ability to connect with athletes on both technical and personal levels, helping them achieve their full potential on and off the track.",
+    "image_link": null,
+    "role": "Assistant Coach",
+    "area": "Sprints & Hurdles"
+  },
+  {
+    "id": 3,
+    "first_name": "Obadele",
+    "last_name": "Joseph",
+    "gender": "Male",
+    "bio": "Assistant Coach Obadele Joseph is our throws specialist, focusing on discus and shot put events. With extensive experience in field events and strength training, Coach Obadele brings a unique perspective to our coaching staff. His background in sports science and biomechanics allows him to develop comprehensive training programs that enhance both technique and power. He is committed to building strong, technically sound throwers who excel in competition.",
+    "image_link": null,
+    "role": "Assistant Coach",
+    "area": "Throws, Discus, Shot Put"
+  }
+]

@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+
+{% block title %}{{ athlete.first_name }} {{ athlete.last_name }} - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ url_for('athletes.index') }}">Athletes</a></li>
+            <li class="breadcrumb-item active">{{ athlete.first_name }} {{ athlete.last_name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Athlete Profile -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <!-- Athlete Photo -->
+                    {% if photo_path %}
+                        <img src="{{ url_for('static', filename=photo_path) }}" 
+                             alt="{{ athlete.first_name }} {{ athlete.last_name }}" 
+                             class="athlete-photo mb-3"
+                             onerror="this.src='{{ url_for('static', filename='img/athletes/male_placeholder.png' if athlete.gender == 'M' else 'img/athletes/female_placeholder.png') }}'">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='img/athletes/male_placeholder.png' if athlete.gender == 'M' else 'img/athletes/female_placeholder.png') }}" 
+                             alt="Placeholder" 
+                             class="athlete-photo mb-3">
+                    {% endif %}
+                    
+                    <h3 class="card-title">{{ athlete.first_name }} {{ athlete.last_name }}</h3>
+                    
+                    <div class="text-muted mb-3">
+                        {% if athlete.birth_date %}
+                            <p><i class="fas fa-birthday-cake"></i> {{ athlete.birth_date.strftime('%B %d, %Y') }}</p>
+                        {% endif %}
+                        {% if athlete.email %}
+                            <p><i class="fas fa-envelope"></i> {{ athlete.email }}</p>
+                        {% endif %}
+                        {% if athlete.phone %}
+                            <p><i class="fas fa-phone"></i> {{ athlete.phone }}</p>
+                        {% endif %}
+                        {% if athlete.address %}
+                            <p><i class="fas fa-map-marker-alt"></i> {{ athlete.address }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                    <div class="d-grid gap-2">
+                                                 <a href="{{ url_for('athletes.edit', athlete_id=athlete.id) }}" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </a>
+                        <button class="btn btn-danger delete-athlete-btn" 
+                                data-athlete-id="{{ athlete.id }}" 
+                                data-athlete-name="{{ athlete.first_name }} {{ athlete.last_name }}">
+                            <i class="fas fa-trash"></i> Delete Athlete
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Athlete Details -->
+        <div class="col-md-8">
+            <!-- Bio Section -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-user-edit"></i> Biography</h5>
+                </div>
+                <div class="card-body">
+                    {% if athlete_bio and athlete_bio.bio %}
+                        <p>{{ athlete_bio.bio }}</p>
+                    {% else %}
+                        <p class="text-muted">No biography available.</p>
+                    {% endif %}
+                    
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'admin' or (current_user.role == 'athlete' and athlete.email == current_user.username) %}
+                        <button class="btn btn-primary btn-sm" onclick="showBioForm()">
+                            <i class="fas fa-edit"></i> {{ 'Edit' if athlete_bio and athlete_bio.bio else 'Add' }} Bio
+                        </button>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Events Section -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-running"></i> Events</h5>
+                </div>
+                <div class="card-body">
+                    {% if athlete_events %}
+                        <div class="row">
+                            {% for athlete_event in athlete_events %}
+                                {% set event = events|selectattr("id", "equalto", athlete_event.event_id)|first %}
+                                {% if event %}
+                                <div class="col-md-6 mb-2">
+                                    <span class="badge bg-primary">{{ event.event_code or event.event_name }}</span>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No events assigned.</p>
+                    {% endif %}
+                    
+                    {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                    <button class="btn btn-success btn-sm mt-2" onclick="showEventForm()">
+                        <i class="fas fa-plus"></i> Add Event
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Personal Bests Section -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-trophy"></i> Personal Bests</h5>
+                </div>
+                <div class="card-body">
+                    {% if athlete_pbs %}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Event</th>
+                                        <th>Personal Best</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for event_id, pb_value in athlete_pbs.items() %}
+                                        {% set event = events|selectattr("id", "equalto", event_id)|first %}
+                                        {% if event %}
+                                        <tr>
+                                            <td>{{ event.event_code or event.event_name }}</td>
+                                            <td>{{ "%.2f"|format(pb_value) if pb_value else 'N/A' }}</td>
+                                            <td>
+                                                {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                                                <button class="btn btn-warning btn-sm" 
+                                                        data-event-name="{{ event.event_code or event.event_name }}" 
+                                                        data-pb-value="{{ pb_value or 0 }}"
+                                                        onclick="editPB(this.dataset.eventName, this.dataset.pbValue)">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                        {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No personal bests recorded.</p>
+                    {% endif %}
+                    
+                    {% if current_user.role in ['admin', 'athlete'] %}
+                    <button class="btn btn-success btn-sm" onclick="showPBForm()">
+                        <i class="fas fa-plus"></i> Add Personal Best
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Performances Section -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-line"></i> Performances</h5>
+                </div>
+                <div class="card-body">
+                    {% if performances %}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Event</th>
+                                        <th>Mark</th>
+                                        <th>Wind</th>
+                                        <th>Date</th>
+                                        <th>Meet</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for performance, meet_name in performances %}
+                                        {% set event = events|selectattr("id", "equalto", performance.event_id)|first %}
+                                        {% if event %}
+                                        <tr>
+                                            <td>{{ event.event_code or event.event_name }}</td>
+                                            <td>{{ "%.2f"|format(performance.mark) if performance.mark else 'N/A' }}</td>
+                                            <td>{{ "%.1f"|format(performance.wind) if performance.wind else 'N/A' }}</td>
+                                            <td>{{ performance.date_done.strftime('%b %d, %Y') if performance.date_done else 'N/A' }}</td>
+                                            <td>{{ meet_name or 'N/A' }}</td>
+                                        </tr>
+                                        {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No performances recorded.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bio Modal -->
+<div class="modal fade" id="bioModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Biography</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <textarea class="form-control" id="bioText" rows="5" placeholder="Enter athlete biography...">{{ athlete_bio.bio if athlete_bio and athlete_bio.bio else '' }}</textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveBio()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Event Modal -->
+<div class="modal fade" id="eventModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Event</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <select class="form-select" id="eventSelect">
+                    <option value="">Select an event</option>
+                    {% for event in events %}
+                    <option value="{{ event.id }}">{{ event.event_code or event.event_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="addEvent()">Add</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Personal Best Modal -->
+<div class="modal fade" id="pbModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Personal Best</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="pbEventSelect" class="form-label">Event</label>
+                    <select class="form-select" id="pbEventSelect">
+                        <option value="">Select an event</option>
+                        {% for event in events %}
+                        <option value="{{ event.id }}">{{ event.event_code or event.event_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="pbValue" class="form-label">Personal Best</label>
+                    <input type="number" class="form-control" id="pbValue" step="0.01" placeholder="Enter personal best">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="savePB()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showBioForm() {
+    const bioModal = new bootstrap.Modal(document.getElementById('bioModal'));
+    bioModal.show();
+}
+
+function showEventForm() {
+    const eventModal = new bootstrap.Modal(document.getElementById('eventModal'));
+    eventModal.show();
+}
+
+function showPBForm() {
+    const pbModal = new bootstrap.Modal(document.getElementById('pbModal'));
+    pbModal.show();
+}
+
+function saveBio() {
+    const bio = document.getElementById('bioText').value;
+    
+    fetch(`/api/athlete_bio/{{ athlete.id }}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ bio: bio })
+    }).then(response => response.json())
+    .then(data => {
+        if (data.message) {
+            location.reload();
+        } else {
+            alert('Error saving bio');
+        }
+    });
+}
+
+function addEvent() {
+    const eventId = document.getElementById('eventSelect').value;
+    
+    if (!eventId) {
+        alert('Please select an event');
+        return;
+    }
+    
+    fetch(`/api/athlete_events/{{ athlete.id }}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ event_id: eventId })
+    }).then(response => response.json())
+    .then(data => {
+        if (data.message) {
+            location.reload();
+        } else {
+            alert(data.error || 'Error adding event');
+        }
+    });
+}
+
+function savePB() {
+    const eventId = document.getElementById('pbEventSelect').value;
+    const pb = document.getElementById('pbValue').value;
+    
+    if (!eventId || !pb) {
+        alert('Please fill in all fields');
+        return;
+    }
+    
+    fetch(`/api/athlete_pb/{{ athlete.id }}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ event_id: eventId, pb: pb })
+    }).then(response => response.json())
+    .then(data => {
+        if (data.message) {
+            location.reload();
+        } else {
+            alert('Error saving personal best');
+        }
+    });
+}
+
+function editPB(eventName, currentPB) {
+    document.getElementById('pbEventSelect').value = '';
+    document.getElementById('pbValue').value = currentPB;
+    
+    const pbModal = new bootstrap.Modal(document.getElementById('pbModal'));
+    pbModal.show();
+}
+
+// Add event listener for delete button
+document.addEventListener('DOMContentLoaded', function() {
+    const deleteBtn = document.querySelector('.delete-athlete-btn');
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', function() {
+            const athleteId = this.getAttribute('data-athlete-id');
+            const athleteName = this.getAttribute('data-athlete-name');
+            deleteAthlete(athleteId, athleteName);
+        });
+    }
+});
+
+function deleteAthlete(athleteId, athleteName) {
+    if (confirm(`Are you sure you want to delete ${athleteName}? This action cannot be undone.`)) {
+        fetch(`/athlete/delete/${athleteId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                                 window.location.href = '{{ url_for("athletes.index") }}';
+            } else {
+                alert('Error: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while deleting the athlete.');
+        });
+    }
+}
+</script>
+{% endblock %}

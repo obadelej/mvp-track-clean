@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}{{ member.first_name }} {{ member.last_name }} - Management{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ url_for('public.index') }}">Home</a></li>
+                            <li class="breadcrumb-item"><a href="{{ url_for('management.index') }}">Management</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ member.first_name }} {{ member.last_name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-4 col-md-5">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    {% if member.image_link %}
+                        {% if member.image_link.startswith('img/management/') %}
+                            <img src="{{ url_for('static', filename=member.image_link) }}" 
+                                 alt="{{ member.first_name }} {{ member.last_name }}" 
+                                 class="img-fluid rounded-circle mb-3" style="width: 200px; height: 200px; object-fit: cover;">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='img/management/' + member.image_link) }}" 
+                                 alt="{{ member.first_name }} {{ member.last_name }}" 
+                                 class="img-fluid rounded-circle mb-3" style="width: 200px; height: 200px; object-fit: cover;">
+                        {% endif %}
+                    {% else %}
+                        <div class="mb-3">
+                            {% if member.role == 'director' %}
+                                <i class="fas fa-user-tie fa-5x text-primary"></i>
+                            {% else %}
+                                <i class="fas fa-star fa-5x text-warning"></i>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    
+                    <h3 class="card-title">{{ member.first_name }} {{ member.last_name }}</h3>
+                    <span class="badge {% if member.role == 'director' %}bg-primary{% else %}bg-warning text-dark{% endif %} mb-2">
+                        {{ member.role|title }}
+                    </span>
+                    <h5 class="text-muted">{{ member.position }}</h5>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-8 col-md-7">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-info-circle"></i> Member Information
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Role:</strong> {{ member.role|title }}</p>
+                            <p><strong>Position:</strong> {{ member.position }}</p>
+                            <p><strong>Joined:</strong> {{ member.joined_date.strftime('%B %d, %Y') }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            {% if member.email %}
+                            <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+                            {% endif %}
+                            {% if member.phone %}
+                            <p><strong>Phone:</strong> <a href="tel:{{ member.phone }}">{{ member.phone }}</a></p>
+                            {% endif %}
+                            <p><strong>Member Since:</strong> {{ member.created_at.strftime('%B %Y') }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if member.bio %}
+            <div class="card shadow mt-4">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-user-edit"></i> Biography
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="bio-content">
+                        {{ member.bio|nl2br|safe }}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if current_user.is_authenticated and current_user.role in ['admin', 'director', 'executive'] %}
+            <div class="card shadow mt-4">
+                <div class="card-body text-center">
+                    <a href="{{ url_for('management.edit', member_id=member.id) }}" class="btn btn-warning me-2">
+                        <i class="fas fa-edit"></i> Edit Member
+                    </a>
+                    <button class="btn btn-danger" onclick="deleteMember({{ member.id }}, '{{ member.first_name }} {{ member.last_name }}')">
+                        <i class="fas fa-trash"></i> Delete Member
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function deleteMember(memberId, memberName) {
+    if (confirm(`Are you sure you want to delete ${memberName}? This action cannot be undone.`)) {
+        fetch(`/management/delete/${memberId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                window.location.href = '{{ url_for("management.index") }}';
+            } else {
+                alert('Error: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while deleting the member.');
+        });
+    }
+}
+</script>
+
+<style>
+.bio-content {
+    line-height: 1.6;
+    font-size: 1.1em;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.badge {
+    font-size: 1em;
+    padding: 0.5em 1em;
+}
+</style>
+{% endblock %}

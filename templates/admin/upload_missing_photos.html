@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Missing Photos - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h2 class="mb-0">
+                        <i class="fas fa-exclamation-triangle"></i> Upload Missing Photos
+                    </h2>
+                </div>
+                <div class="card-body">
+                    {% if missing_photos %}
+                    <div class="alert alert-warning">
+                        <h5><i class="fas fa-info-circle"></i> Missing Photos Found</h5>
+                        <p>The following photos are missing from the system:</p>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5>Missing Photos List:</h5>
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Type</th>
+                                            <th>Name</th>
+                                            <th>Expected Path</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for photo in missing_photos %}
+                                        <tr>
+                                            <td>
+                                                <span class="badge bg-{% if photo.type == 'athlete' %}primary{% elif photo.type == 'management' %}info{% elif photo.type == 'news' %}success{% else %}secondary{% endif %}">
+                                                    {{ photo.type.title() }}
+                                                </span>
+                                            </td>
+                                            <td>{{ photo.name }}</td>
+                                            <td><code>{{ photo.path }}</code></td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-upload"></i> Upload Photos</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="bulkUploadForm" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="photos" class="form-label">Select Photos to Upload</label>
+                                    <input type="file" class="form-control" id="photos" name="photos" 
+                                           accept="image/*" multiple required>
+                                    <div class="form-text">
+                                        You can select multiple photos at once. Make sure the filenames match the expected paths above.
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a href="{{ url_for('photo_management.photo_management') }}" class="btn btn-secondary me-md-2">
+                                        <i class="fas fa-arrow-left"></i> Back to Photo Management
+                                    </a>
+                                    <button type="submit" class="btn btn-warning" id="bulkUploadBtn">
+                                        <i class="fas fa-upload"></i> Upload Selected Photos
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div id="bulkUploadResult" class="mt-4" style="display: none;">
+                                <!-- Upload results will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-success">
+                        <h5><i class="fas fa-check-circle"></i> No Missing Photos!</h5>
+                        <p>All photos are present in the system. No upload needed.</p>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('photo_management.photo_management') }}" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> Back to Photo Management
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if missing_photos %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const bulkUploadForm = document.getElementById('bulkUploadForm');
+    const bulkUploadBtn = document.getElementById('bulkUploadBtn');
+    const bulkUploadResult = document.getElementById('bulkUploadResult');
+
+    // Handle form submission
+    bulkUploadForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        
+        bulkUploadBtn.disabled = true;
+        bulkUploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+        bulkUploadResult.style.display = 'none';
+
+        fetch('/admin/upload-missing-photos', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            bulkUploadResult.style.display = 'block';
+            
+            if (data.success) {
+                bulkUploadResult.innerHTML = `
+                    <div class="alert alert-success">
+                        <h5><i class="fas fa-check-circle"></i> Upload Complete!</h5>
+                        <p>${data.message}</p>
+                        <h6>Upload Results:</h6>
+                        <ul>
+                            ${data.results.map(result => `<li>${result.filename}: ${result.message}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                // Reset form
+                bulkUploadForm.reset();
+            } else {
+                bulkUploadResult.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h5><i class="fas fa-exclamation-circle"></i> Error!</h5>
+                        <p>${data.error}</p>
+                    </div>
+                `;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            bulkUploadResult.style.display = 'block';
+            bulkUploadResult.innerHTML = `
+                <div class="alert alert-danger">
+                    <h5><i class="fas fa-exclamation-circle"></i> Error!</h5>
+                    <p>An error occurred while uploading the photos.</p>
+                </div>
+            `;
+        })
+        .finally(() => {
+            bulkUploadBtn.disabled = false;
+            bulkUploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Selected Photos';
+        });
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

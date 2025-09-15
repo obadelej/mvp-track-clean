@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "event_name": "Long Jump",
+    "event_code": "LJ"
+  },
+  {
+    "id": 2,
+    "event_name": "Javelin Throw",
+    "event_code": "JT"
+  },
+  {
+    "id": 3,
+    "event_name": "Discus Throw",
+    "event_code": "DT"
+  },
+  {
+    "id": 4,
+    "event_name": "Shot Put",
+    "event_code": "SP"
+  },
+  {
+    "id": 5,
+    "event_name": "Triple Jump",
+    "event_code": "TJ"
+  },
+  {
+    "id": 6,
+    "event_name": "1500 Meters",
+    "event_code": "1500"
+  },
+  {
+    "id": 7,
+    "event_name": "100 Meters Hurdles",
+    "event_code": "100H"
+  },
+  {
+    "id": 8,
+    "event_name": "110 Meters Hurdles",
+    "event_code": "110H"
+  },
+  {
+    "id": 9,
+    "event_name": "80 Meters",
+    "event_code": "80"
+  },
+  {
+    "id": 10,
+    "event_name": "100 Meters",
+    "event_code": "100"
+  },
+  {
+    "id": 11,
+    "event_name": "400 Meters",
+    "event_code": "400"
+  },
+  {
+    "id": 12,
+    "event_name": "800 Meters",
+    "event_code": "800"
+  },
+  {
+    "id": 13,
+    "event_name": "400 Meters Hurdles",
+    "event_code": "400H"
+  },
+  {
+    "id": 14,
+    "event_name": "150 Meters",
+    "event_code": "150"
+  },
+  {
+    "id": 15,
+    "event_name": "200 Meters",
+    "event_code": "200"
+  },
+  {
+    "id": 16,
+    "event_name": "3000 Meters",
+    "event_code": "3000"
+  },
+  {
+    "id": 17,
+    "event_name": "5000 Meters",
+    "event_code": "5000"
+  }
+]

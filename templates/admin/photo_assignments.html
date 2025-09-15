@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}Photo Assignments - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-link"></i> Photo Assignments</h2>
+                <a href="{{ url_for('photo_library.photo_library') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Library
+                </a>
+            </div>
+
+            <!-- Club Logo Assignment -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-flag"></i> Club Logo</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Current Club Logo:</h6>
+                            {% if current_logo %}
+                            <div class="d-flex align-items-center">
+                                <img src="{{ url_for('static', filename=current_logo) }}" 
+                                     class="img-thumbnail mr-3" style="width: 100px; height: 100px; object-fit: cover;">
+                                <div>
+                                    <strong>{{ current_logo.split('/')[-1] }}</strong><br>
+                                    <small class="text-muted">{{ current_logo }}</small>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="alert alert-warning">No club logo currently set</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Available Logo Photos:</h6>
+                            <div class="row">
+                                {% for photo in photos.logos %}
+                                <div class="col-md-4 mb-2">
+                                    <div class="card">
+                                        <img src="{{ url_for('static', filename=photo.path) }}" 
+                                             class="card-img-top" style="height: 80px; object-fit: cover; cursor: pointer;"
+                                             onclick="assignPhoto('{{ photo.path }}', 'club_logo', '')"
+                                             title="Click to set as club logo">
+                                        <div class="card-body p-1">
+                                            <small class="text-muted">{{ photo.filename }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Athletes -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-running"></i> Athletes</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for athlete in athletes %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            {% if athlete.image_link %}
+                                            <img src="{{ url_for('static', filename=athlete.image_link) }}" 
+                                                 class="img-thumbnail" style="width: 100%; height: 100px; object-fit: cover;">
+                                            {% else %}
+                                            <div class="bg-light d-flex align-items-center justify-content-center" 
+                                                 style="height: 100px;">
+                                                <small class="text-muted">No photo</small>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-8">
+                                            <h6>{{ athlete.first_name }} {{ athlete.last_name }}</h6>
+                                            {% if athlete.image_link %}
+                                            <small class="text-muted">Current: {{ athlete.image_link.split('/')[-1] }}</small>
+                                            {% endif %}
+                                            <div class="mt-2">
+                                                <select class="form-control form-control-sm" 
+                                                        onchange="assignPhoto(this.value, 'athlete', '{{ athlete.id }}')">
+                                                    <option value="">Select a photo...</option>
+                                                    {% for photo in photos.athletes %}
+                                                    <option value="{{ photo.path }}" 
+                                                            {% if athlete.image_link == photo.path %}selected{% endif %}>
+                                                        {{ photo.filename }}
+                                                    </option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Management -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-users"></i> Management</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for member in management %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            {% if member.image_link %}
+                                            <img src="{{ url_for('static', filename=member.image_link) }}" 
+                                                 class="img-thumbnail" style="width: 100%; height: 100px; object-fit: cover;">
+                                            {% else %}
+                                            <div class="bg-light d-flex align-items-center justify-content-center" 
+                                                 style="height: 100px;">
+                                                <small class="text-muted">No photo</small>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-8">
+                                            <h6>{{ member.first_name }} {{ member.last_name }}</h6>
+                                            <small class="text-muted">{{ member.position }}</small>
+                                            {% if member.image_link %}
+                                            <br><small class="text-muted">Current: {{ member.image_link.split('/')[-1] }}</small>
+                                            {% endif %}
+                                            <div class="mt-2">
+                                                <select class="form-control form-control-sm" 
+                                                        onchange="assignPhoto(this.value, 'management', '{{ member.id }}')">
+                                                    <option value="">Select a photo...</option>
+                                                    {% for photo in photos.management %}
+                                                    <option value="{{ photo.path }}" 
+                                                            {% if member.image_link == photo.path %}selected{% endif %}>
+                                                        {{ photo.filename }}
+                                                    </option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- News -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-newspaper"></i> News Articles</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for news in news_items %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            {% if news.photo %}
+                                            <img src="{{ url_for('static', filename=news.photo) }}" 
+                                                 class="img-thumbnail" style="width: 100%; height: 100px; object-fit: cover;">
+                                            {% else %}
+                                            <div class="bg-light d-flex align-items-center justify-content-center" 
+                                                 style="height: 100px;">
+                                                <small class="text-muted">No photo</small>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-8">
+                                            <h6>{{ news.title }}</h6>
+                                            <small class="text-muted">{{ news.date.strftime('%Y-%m-%d') }}</small>
+                                            {% if news.photo %}
+                                            <br><small class="text-muted">Current: {{ news.photo.split('/')[-1] }}</small>
+                                            {% endif %}
+                                            <div class="mt-2">
+                                                <select class="form-control form-control-sm" 
+                                                        onchange="assignPhoto(this.value, 'news', '{{ news.id }}')">
+                                                    <option value="">Select a photo...</option>
+                                                    {% for photo in photos.news %}
+                                                    <option value="{{ photo.path }}" 
+                                                            {% if news.photo == photo.path %}selected{% endif %}>
+                                                        {{ photo.filename }}
+                                                    </option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function assignPhoto(photoPath, entityType, entityId) {
+    if (!photoPath) return;
+    
+    const formData = new FormData();
+    formData.append('photo_path', photoPath);
+    formData.append('entity_type', entityType);
+    formData.append('entity_id', entityId);
+    
+    fetch('{{ url_for("photo_library.assign_photo") }}', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success message
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-dismissible fade show';
+            alert.innerHTML = `
+                ${data.message}
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            `;
+            document.body.insertBefore(alert, document.body.firstChild);
+            
+            // Auto-dismiss after 3 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        } else {
+            alert('Failed to assign photo: ' + data.error);
+        }
+    })
+    .catch(error => {
+        alert('Error: ' + error.message);
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{
+  "remote_url": "https://mvp473-f34cf7f12d18.herokuapp.com",
+  "photo_management_url": null,
+  "total_references": 10,
+  "accessible_photos": [
+    "/static/img/athletes/female_placeholder.png",
+    "/static/img/athletes/male_placeholder.png",
+    "/static/img/athletes/amiyah_chandler.png",
+    "/static/img/logos/mvp_logo_last.jpg",
+    "/static/img/athletes/roniah_lord.jpg",
+    "/static/img/athletes/keyon_andrew.jpg",
+    "/static/img/athletes/nareon_jeremiiah.jpg"
+  ],
+  "missing_photos": [
+    {
+      "path": "/static/news_photos/kirani_competes_on_sunday_in_tokyo_2025-09-13.jpg",
+      "status": "404 Not Found"
+    },
+    {
+      "path": "/static/news_photos/kirani_qualifies_for_semi-finals_2025-09-14.jpg",
+      "status": "404 Not Found"
+    },
+    {
+      "path": "/static/news_photos/world_athletics_championships_starts_on_saturday_2025-09-10.jpg",
+      "status": "404 Not Found"
+    }
+  ],
+  "missing_counts_detected": [],
+  "specific_missing_mentioned": []
+}

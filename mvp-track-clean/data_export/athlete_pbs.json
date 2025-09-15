@@ -1,0 +1,38 @@
+[
+  {
+    "id": 2,
+    "athlete_id": 13,
+    "event_id": 10,
+    "pb": 14.56
+  },
+  {
+    "id": 34,
+    "athlete_id": 13,
+    "event_id": 10,
+    "pb": 14.56
+  },
+  {
+    "id": 35,
+    "athlete_id": 13,
+    "event_id": 15,
+    "pb": 32.14
+  },
+  {
+    "id": 67,
+    "athlete_id": 67,
+    "event_id": 10,
+    "pb": 12.1
+  },
+  {
+    "id": 100,
+    "athlete_id": 172,
+    "event_id": 10,
+    "pb": 12.25
+  },
+  {
+    "id": 101,
+    "athlete_id": 172,
+    "event_id": 15,
+    "pb": 24.99
+  }
+]

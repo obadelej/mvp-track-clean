@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ Management - 473 MVP Track and Field Club{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1><i class="fas fa-question-circle"></i> FAQ Management</h1>
+                <a href="{{ url_for('faq.add_faq') }}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Add New FAQ
+                </a>
+            </div>
+            <p class="text-muted">Manage the Frequently Asked Questions that appear on the contact page.</p>
+        </div>
+    </div>
+
+    {% if faq_items %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="fas fa-list"></i> Current FAQ Items</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="faq-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50px;">#</th>
+                                    <th style="width: 50px;">Order</th>
+                                    <th>Question</th>
+                                    <th>Answer</th>
+                                    <th style="width: 150px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for faq in faq_items %}
+                                <tr data-id="{{ faq.id }}">
+                                    <td>{{ loop.index }}</td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ faq.order_index }}</span>
+                                    </td>
+                                    <td>
+                                        <strong>{{ faq.question }}</strong>
+                                    </td>
+                                    <td>
+                                        <span class="text-muted">{{ faq.answer[:100] }}{% if faq.answer|length > 100 %}...{% endif %}</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="{{ url_for('faq.edit_faq', faq_id=faq.id) }}" 
+                                               class="btn btn-sm btn-warning" 
+                                               title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" 
+                                                    class="btn btn-sm btn-danger" 
+                                                    title="Delete"
+                                                    onclick="deleteFAQ({{ faq.id }}, '{{ faq.question|replace("'", "\\'") }}')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>No FAQ items found.</strong> 
+                <a href="{{ url_for('faq.add_faq') }}" class="alert-link">Add your first FAQ item</a> to get started.
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Preview Section -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="fas fa-eye"></i> Preview</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">This is how your FAQ will appear on the contact page:</p>
+                    {% if faq_items %}
+                    <div class="row">
+                        {% for faq in faq_items %}
+                        <div class="col-md-6 mb-3">
+                            <h5 class="text-primary">{{ faq.question }}</h5>
+                            <p class="text-muted">{{ faq.answer }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No FAQ items to preview.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the FAQ item: <strong id="deleteQuestion"></strong>?</p>
+                <p class="text-muted">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function deleteFAQ(faqId, question) {
+    document.getElementById('deleteQuestion').textContent = question;
+    document.getElementById('deleteForm').action = "{{ url_for('faq.delete_faq', faq_id=0) }}".replace('0', faqId);
+    new bootstrap.Modal(document.getElementById('deleteModal')).show();
+}
+</script>
+{% endblock %}

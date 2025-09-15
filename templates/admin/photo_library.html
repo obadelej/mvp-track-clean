@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Photo Library - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-images"></i> Photo Library</h2>
+                <div>
+                    <a href="{{ url_for('photo_library.upload_to_library') }}" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Upload Photos
+                    </a>
+                    <a href="{{ url_for('photo_library.photo_assignments') }}" class="btn btn-success">
+                        <i class="fas fa-link"></i> Assign Photos
+                    </a>
+                </div>
+            </div>
+
+            <!-- Photo Library Overview -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Athletes</h5>
+                            <h3 class="text-primary">{{ photos.athletes|length }}</h3>
+                            <p class="card-text">photos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Management</h5>
+                            <h3 class="text-success">{{ photos.management|length }}</h3>
+                            <p class="card-text">photos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Logos</h5>
+                            <h3 class="text-warning">{{ photos.logos|length }}</h3>
+                            <p class="card-text">photos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">News</h5>
+                            <h3 class="text-info">{{ photos.news|length }}</h3>
+                            <p class="card-text">photos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Assignments -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-link"></i> Current Photo Assignments</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Athletes with Photos ({{ current_assignments.athletes|length }})</h6>
+                            <ul class="list-group list-group-flush">
+                                {% for athlete in current_assignments.athletes %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ athlete.name }}
+                                    <span class="badge badge-primary">{{ athlete.photo.split('/')[-1] }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Management with Photos ({{ current_assignments.management|length }})</h6>
+                            <ul class="list-group list-group-flush">
+                                {% for member in current_assignments.management %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ member.name }}
+                                    <span class="badge badge-success">{{ member.photo.split('/')[-1] }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h6>News with Photos ({{ current_assignments.news|length }})</h6>
+                            <ul class="list-group list-group-flush">
+                                {% for news in current_assignments.news %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ news.title[:30] }}{% if news.title|length > 30 %}...{% endif %}
+                                    <span class="badge badge-info">{{ news.photo.split('/')[-1] }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Club Logo</h6>
+                            {% if current_assignments.club_logo %}
+                            <div class="alert alert-success">
+                                <strong>Current Logo:</strong> {{ current_assignments.club_logo.split('/')[-1] }}
+                            </div>
+                            {% else %}
+                            <div class="alert alert-warning">
+                                <strong>No club logo set</strong>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Galleries -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-running"></i> Athlete Photos</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if photos.athletes %}
+                            <div class="row">
+                                {% for photo in photos.athletes %}
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <img src="{{ url_for('static', filename=photo.path) }}" 
+                                             class="card-img-top" style="height: 100px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <small class="text-muted">{{ photo.filename }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="text-muted">No athlete photos uploaded yet.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-users"></i> Management Photos</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if photos.management %}
+                            <div class="row">
+                                {% for photo in photos.management %}
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <img src="{{ url_for('static', filename=photo.path) }}" 
+                                             class="card-img-top" style="height: 100px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <small class="text-muted">{{ photo.filename }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="text-muted">No management photos uploaded yet.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-newspaper"></i> News Photos</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if photos.news %}
+                            <div class="row">
+                                {% for photo in photos.news %}
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <img src="{{ url_for('static', filename=photo.path) }}" 
+                                             class="card-img-top" style="height: 100px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <small class="text-muted">{{ photo.filename }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="text-muted">No news photos uploaded yet.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-flag"></i> Logo Photos</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if photos.logos %}
+                            <div class="row">
+                                {% for photo in photos.logos %}
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <img src="{{ url_for('static', filename=photo.path) }}" 
+                                             class="card-img-top" style="height: 100px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <small class="text-muted">{{ photo.filename }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="text-muted">No logo photos uploaded yet.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

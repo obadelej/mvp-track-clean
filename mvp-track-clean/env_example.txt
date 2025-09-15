@@ -1,0 +1,4 @@
+# Copy this file to .env and update with your actual values
+SECRET_KEY=760c9dcf2032bccba857a5416c2c0427ec245e7a98522b2b0fc9d793cde9fcbc
+DATABASE_URL=postgresql://postgres:AnuAnunaki@localhost:5432/mvp_track_db
+FLASK_ENV=development
